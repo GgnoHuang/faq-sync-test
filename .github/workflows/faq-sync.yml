@@ -1,0 +1,38 @@
+# 從 Lark 同步 FAQ 到這個 repo 的 faq-sync 分支（PR 由人工開）
+# 放在 repo 的 .github/workflows/faq-sync.yml
+name: FAQ sync from Lark
+
+on:
+  workflow_dispatch:          # 在 Actions 分頁按「Run workflow」手動執行
+  # schedule:                 # 測試穩定後再打開：每天台灣時間 09:00 自動跑（GitHub 用 UTC，所以寫 01:00）
+  #   - cron: "0 1 * * *"
+
+permissions:
+  contents: write             # 允許推送到 faq-sync 分支
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 從 Lark 讀取 FAQ、轉換、推到分支
+        env:
+          LARK_APP_ID: ${{ secrets.LARK_APP_ID }}
+          LARK_APP_SECRET: ${{ secrets.LARK_APP_SECRET }}
+          FAQ_DOC_ID: ${{ secrets.FAQ_DOC_ID }}
+          LARK_WEBHOOK_URL: ${{ secrets.LARK_WEBHOOK_URL }}   # 選填：沒設就不發 Lark 通知
+          REPO_DIR: ${{ github.workspace }}
+          TARGET_PATH: faqs.md
+          BRANCH: faq-sync
+          BASE: main
+        run: |
+          git config user.name "faq-sync-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/faq-sync/lark_faq_sync.py
