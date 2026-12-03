@@ -9,7 +9,7 @@ sidebar_position: 29
 
 ## 實例類型與權限
 
-### 是否支援 Docker 或 K8s？VM 與 Container 有什麼差異？
+### 是否支援 Docker 或 K8s？VM（虛擬機） 與 Container（容器） 有什麼差異？
 
 Glows.ai 提供 VM 與 Container 兩種底層雲端服務型態。
 
@@ -268,8 +268,8 @@ Port Forwarding 是平台分配的對外通道（是從外面連進這台機器�
 
 要依實例類型設定：
 
-- **Container**：可以把服務的啟動指令加進 `/usr/bin/glows_init.sh`
-- **VM**：用 systemd 設定開機自動啟動，可以參考教學文檔（以自啟Docker 容器為例）：[How to Automatically Restart a Docker Container on Boot on Glows.ai](https://glows.ai/zh-TW/article/ubuntu_docker_restart_boot)
+- **Container（容器）**：可以把服務的啟動指令加進 `/usr/bin/glows_init.sh`
+- **VM（虛擬機）**：用 systemd 設定開機自動啟動，可以參考教學文檔（以自啟Docker 容器為例）：[How to Automatically Restart a Docker Container on Boot on Glows.ai](https://glows.ai/zh-TW/article/ubuntu_docker_restart_boot)
 
 ## Storage 方案
 
@@ -374,6 +374,10 @@ Glows.ai 平台部署的 H100/H200 GPU 支援 NVIDIA MIG 能力。具體開放�
 ### VGPU 功能是否有上線計畫？
 
 VGPU 目前尚未公布正式上線時間。若您有部分 GPU 記憶體、成本控制或虛擬化 GPU 相關需求，可彙整使用情境並提供給我們評估。
+
+### 問題：`測試：這是新的一題？`
+
+答案：`這是測試答案。`
 
 ## 應用程式（ComfyUI、FramePack）
 
