@@ -165,10 +165,12 @@ def blocks_to_md(blocks):
 
 
 # ---- 回報到 Lark 群組 ----
-def notify(text):
+def notify(text, quiet_on_schedule=False):
     print(text)
     url = os.environ.get("LARK_WEBHOOK_URL")
     if not url:
+        return
+    if quiet_on_schedule and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
         return
     body = json.dumps({"msg_type": "text", "content": {"text": text}}).encode()
     req = urllib.request.Request(url, data=body, method="POST",
@@ -181,7 +183,7 @@ def notify(text):
 
 def compare_link(base, branch):
     repo = os.environ.get("GITHUB_REPOSITORY")
-    return f"https://github.com/{repo}/compare/{base}...{branch}" if repo else ""
+    return f"https://github.com/{repo}/compare/{base}...{branch}?expand=1" if repo else ""
 
 
 # ---- git ----
@@ -225,12 +227,12 @@ def run():
     rel = os.environ.get("TARGET_PATH", "faqs.md")
     # 跟 main 一樣：已經上線，不用做事
     if git("show", f"origin/{base}:{rel}", check=False) == md.strip():
-        notify(f"⏸ FAQ 同步：Lark 跟 {base} 上的版本一樣，不需要同步。")
+        notify(f"⏸ FAQ 同步：Lark 跟 {base} 上的版本一樣，不需要同步。", quiet_on_schedule=True)
         return
     # 跟上次推到分支的一樣：Lark 沒有新的修改，只是 PR 還沒合併
     if git("rev-parse", "--verify", "--quiet", f"origin/{branch}", check=False):
         if git("show", f"origin/{branch}:{rel}", check=False) == md.strip():
-            notify(f"⏸ FAQ 同步：Lark 沒有新的修改。上次同步的內容還在分支 {branch}，等 PR 合併。")
+            notify(f"⏸ FAQ 同步：Lark 沒有新的修改。上次同步的內容還在分支 {branch}，等 PR 合併。\n開 PR：{compare_link(base, branch)}", quiet_on_schedule=True)
             return
     git("checkout", "-B", branch, f"origin/{base}")
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -238,17 +240,17 @@ def run():
 
     changed = git("status", "--porcelain", "--", str(target), check=False)
     if not changed:
-        notify(f"⏸ FAQ 同步：Lark 跟 {base} 上的版本一樣，不需要同步。")
+        notify(f"⏸ FAQ 同步：Lark 跟 {base} 上的版本一樣，不需要同步。", quiet_on_schedule=True)
         return
     git("add", str(target))
     git("commit", "-m", "docs: sync FAQs from Lark")
     # 這個分支只給同步程式用，所以用強制推送蓋掉舊的；PR 還沒合併的話，會自動更新成最新內容
     git("push", "--force", "origin", branch)
     stat = git("diff", "--shortstat", f"origin/{base}", branch, check=False)
-    msg = f"✅ FAQ 同步完成，已推到分支 {branch}（{stat}）。請開 PR（{branch} → {base}）；PR 已經開著的話，內容會自動更新。"
+    msg = f"✅ FAQ 有更新，已推到分支 {branch}（{stat}）。"
     link = compare_link(base, branch)
     if link:
-        msg += f"\n查看差異：{link}"
+        msg += f"\n點這裡開 PR：{link}\n（PR 已經開著的話不用再開，內容會自動更新）"
     if notes:
         msg += "\n提醒：" + "；".join(notes)
     notify(msg)

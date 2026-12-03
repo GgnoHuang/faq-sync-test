@@ -4,8 +4,8 @@ name: FAQ sync from Lark
 
 on:
   workflow_dispatch:          # 在 Actions 分頁按「Run workflow」手動執行
-  # schedule:                 # 測試穩定後再打開：每天台灣時間 09:00 自動跑（GitHub 用 UTC，所以寫 01:00）
-  #   - cron: "0 1 * * *"
+  schedule:                   # 每小時自動跑一次；沒有修改就不動作、也不發通知
+    - cron: "17 * * * *"
 
 permissions:
   contents: write             # 允許推送到 faq-sync 分支
