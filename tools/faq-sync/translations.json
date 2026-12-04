@@ -1,28 +1,28 @@
 {
  "31da8b84ba4086a7": {
   "zh": "# Glows.ai GPU 租賃平台常見問題",
-  "en": "# Glows.ai GPU Rental Platform FAQs",
-  "ja": "# Glows.ai GPU レンタルプラットフォーム よくある質問"
+  "en": "# Glows.ai GPU Rental Platform FAQ",
+  "ja": "# Glows.ai GPU レンタルプラットフォーム FAQ"
  },
  "e4fa72a45c0d789b": {
   "zh": "本文整理 Glows.ai GPU 租賃平台的常見問題，涵蓋資料儲存、實例環境、連線方式、自動部署、計費與服務保障等內容。若您需要進一步協助，歡迎透過官方支援管道[與我們聯絡](#聯繫我們)。",
-  "en": "This page collects frequently asked questions about the Glows.ai GPU rental platform, covering data storage, instance environments, connection methods, auto deployment, billing, and service guarantees. If you need further assistance, feel free to [contact us](#contact-us) through our official support channels.",
-  "ja": "本ページでは、Glows.ai GPU レンタルプラットフォームに関するよくある質問をまとめています。データストレージ、インスタンス環境、接続方法、自動デプロイ、課金、サービス保証などの内容を扱っています。さらにサポートが必要な場合は、公式サポート窓口からお気軽に[お問い合わせ](#お問い合わせ)ください。"
+  "en": "This page covers frequently asked questions about the Glows.ai GPU rental platform, including data storage, instance environments, connection methods, automated deployment, billing, and service guarantees. If you need further assistance, please [Contact Us](#聯繫我們) through the official support channels.",
+  "ja": "本ページでは、Glows.ai GPU レンタルプラットフォームに関するよくある質問をまとめています。データストレージ、インスタンス環境、接続方法、自動デプロイ、課金、サービス保証などを含みます。さらにサポートが必要な場合は、公式サポート窓口から[お問い合わせ](#聯繫我們)ください。"
  },
  "9c12ede9ead4082f": {
   "zh": "## 實例類型與權限",
   "en": "## Instance Types and Permissions",
   "ja": "## インスタンスの種類と権限"
  },
- "dd176021c9908a1c": {
-  "zh": "### 是否支援 Docker 或 K8s？VM 與 Container 有什麼差異？\n\nGlows.ai 提供 VM 與 Container 兩種底層雲端服務型態。\n\n- Container 實例提供較多預先設定好的基礎環境，環境搭配較簡單，但不支援在實例內自行使用 Docker，也不支援修改 NVIDIA 驅動程式等底層軟體。\n- VM 實例具備較高權限，支援自訂 GPU 驅動程式、Docker、Systemctl 等能力，適合需要完整系統控制權的工作負載。\n\n建立實例時選擇 `Windows` 或 `For VM` 類型 Image，即為 VM 實例。\n\n![ ](../../../../../docs/docs-images/p29/01.png)",
-  "en": "### Does the platform support Docker or K8s? What is the difference between VM and Container?\n\nGlows.ai provides two underlying cloud service types: VM and Container.\n\n- Container instances come with more pre-configured base environments and are easier to set up, but they do not support running Docker inside the instance, nor modifying low-level software such as NVIDIA drivers.\n- VM instances have higher privileges and support custom GPU drivers, Docker, Systemctl, and more. They are suitable for workloads that require full system control.\n\nWhen creating an instance, selecting an Image labeled `Windows` or `For VM` gives you a VM instance.\n\n![ ](../docs-images/p29/01.png)",
-  "ja": "### Docker や K8s は使えますか？VM と Container の違いは何ですか？\n\nGlows.ai では、VM と Container の 2 種類のクラウドサービス形態を提供しています。\n\n- Container インスタンスは、あらかじめ設定済みのベース環境が多く用意されており、環境構築が簡単です。ただし、インスタンス内で Docker を使用することや、NVIDIA ドライバーなどの低レイヤーのソフトウェアを変更することはできません。\n- VM インスタンスはより高い権限を持ち、GPU ドライバーのカスタマイズ、Docker、Systemctl などに対応しています。システム全体を制御する必要があるワークロードに適しています。\n\nインスタンス作成時に `Windows` または `For VM` と表示された Image を選択すると、VM インスタンスになります。\n\n![ ](../../../../../docs/docs-images/p29/01.png)"
+ "f1ae2ce4fc890862": {
+  "zh": "### 是否支援 Docker 或 K8s？VM（虛擬機） 與 Container（容器） 有什麼差異？\n\nGlows.ai 提供 VM 與 Container 兩種底層雲端服務型態。\n\n- Container 實例提供較多預先設定好的基礎環境，環境搭配較簡單，但不支援在實例內自行使用 Docker，也不支援修改 NVIDIA 驅動程式等底層軟體。\n- VM 實例具備較高權限，支援自訂 GPU 驅動程式、Docker、Systemctl 等能力，適合需要完整系統控制權的工作負載。\n\n建立實例時選擇 `Windows` 或 `For VM` 類型 Image，即為 VM 實例。",
+  "en": "### Are Docker and K8s supported? What is the difference between a VM (virtual machine) and a Container?\n\nGlows.ai provides two underlying cloud service types: VM and Container.\n\n- Container instances provide more preconfigured base environments, making environment setup simpler. However, they do not support using Docker within the instance or modifying underlying software such as NVIDIA drivers.\n- VM instances provide higher privileges and support custom GPU drivers, Docker, systemctl, and other capabilities. They are suitable for workloads that require full system control.\n\nWhen creating an instance, selecting a `Windows` or `For VM` type Image creates a VM instance.",
+  "ja": "### Docker や K8s はサポートされていますか？VM（仮想マシン）と Container（コンテナ）の違いは何ですか？\n\nGlows.ai では、VM と Container の 2 種類の基盤クラウドサービスを提供しています。\n\n- Container インスタンスには、あらかじめ設定されたベース環境が多く用意されているため、環境構築が簡単です。ただし、インスタンス内で Docker を使用したり、NVIDIA ドライバーなどの基盤ソフトウェアを変更したりすることはできません。\n- VM インスタンスはより高い権限を持ち、カスタム GPU ドライバー、Docker、systemctl などをサポートしています。システムを完全に制御する必要があるワークロードに適しています。\n\nインスタンスの作成時に、`Windows` または `For VM` タイプの Image を選択すると、VM インスタンスになります。"
  },
- "e24c8989dd6e69bf": {
-  "zh": "### VM 實例登入後不是 root，執行 docker 等指令時權限不足？\n\nVM 實例預設用 `glows` 使用者登入。這裡的 `glows` 是實例裡的 Linux 使用者，不是你的 Glows.ai 平台帳號。需要 root 權限時，執行：\n\n```bash\nsudo su\n```\n\n就能切換成 root。密碼就是實例頁 `Access` 裡 `glows` 使用者的 SSH 密碼。\n\n只想執行單一指令的話，也可以直接在前面加 `sudo`，例如 `sudo docker ps`。",
-  "en": "### After logging in to a VM instance, I am not root and get permission errors when running commands such as docker. What should I do?\n\nVM instances log in as the `glows` user by default. Here, `glows` is the Linux user account inside the instance, not your Glows.ai platform account. When you need root privileges, run:\n\n```bash\nsudo su\n```\n\nto switch to root. The password is the SSH password of the `glows` user shown under `Access` on the instance page.\n\nIf you only want to run a single command, you can also prefix it with sudo, for example `sudo docker ps`.",
-  "ja": "### VM インスタンスにログインすると root ではなく、docker などのコマンドを実行すると権限が不足します。\n\nVM インスタンスには、デフォルトで `glows` ユーザーとしてログインします。この `glows` はインスタンス内の Linux ユーザーであり、Glows.ai プラットフォームのアカウントではありません。root 権限が必要な場合は、次のコマンドを実行してください：\n\n```bash\nsudo su\n```\n\nこれで root に切り替わります。パスワードは、インスタンスページの `Access` に表示されている `glows` ユーザーの SSH パスワードです。\n\n単一のコマンドだけを実行したい場合は、先頭に `sudo` を付けることもできます（例：`sudo docker ps`）。"
+ "b6198616f732494a": {
+  "zh": "### VM 實例登入後不是 root，執行 docker 等指令時權限不足？\n\nVM 實例預設用 glows 使用者登入。需要 root 權限時，執行：\n\n```bash\nsudo su\n```\n\n就能切換成 root。密碼就是實例頁 Access 裡，glows 使用者的 SSH 密碼。\n\n只想執行單一指令的話，也可以直接在前面加 sudo，例如 `sudo docker ps`。",
+  "en": "### Why am I not logged in as root after accessing a VM instance, and why do commands such as docker have insufficient permissions?\n\nVM instances log in as the glows user by default. When root privileges are required, run:\n\n```bash\nsudo su\n```\n\nThis switches to root. The password is the SSH password for the glows user in Access on the instance page.\n\nIf you only want to run a single command, you can also add sudo directly before it, for example `sudo docker ps`.",
+  "ja": "### VM インスタンスにログインした後、root ではなく、docker などのコマンドを実行すると権限が不足するのはなぜですか？\n\nVM インスタンスにはデフォルトで glows ユーザーとしてログインします。root 権限が必要な場合は、次を実行してください：\n\n```bash\nsudo su\n```\n\nroot に切り替えることができます。パスワードは、インスタンスページの Access にある glows ユーザーの SSH パスワードです。\n\n単一のコマンドだけを実行したい場合は、前に sudo を直接付けることもできます。たとえば、`sudo docker ps` のように実行します。"
  },
  "eb04fa9f6f3fda83": {
   "zh": "### 是否具備 root 權限？\n\n具備。實例預設使用 root 帳號登入。您也可以登入後自行建立其他使用者。",
@@ -31,23 +31,23 @@
  },
  "63e153cd5d857dbc": {
   "zh": "### 是否支援自選 OS 環境？\n\n目前平台提供 Ubuntu 系列 OS 環境與 Windows Server 2022。一般情境建議優先選擇 Ubuntu。若有其他 OS 需求，可[聯絡我們](#聯繫我們)提出需求評估。",
-  "en": "### Can I choose my own OS environment?\n\nThe platform currently provides Ubuntu-series OS environments and Windows Server 2022. Ubuntu is recommended for general use. If you need another OS, please [contact us](#contact-us) for evaluation.",
-  "ja": "### OS 環境を選べますか？\n\n現在、プラットフォームでは Ubuntu 系の OS 環境と Windows Server 2022 を提供しています。一般的な用途では Ubuntu をおすすめします。その他の OS が必要な場合は、[お問い合わせ](#お問い合わせ)いただければ検討いたします。"
+  "en": "### Can I choose my own OS environment?\n\nThe platform currently provides Ubuntu family OS environments and Windows Server 2022. For general use cases, we recommend choosing Ubuntu first. If you require another OS, you can [Contact Us](#聯繫我們) to submit your requirements for evaluation.",
+  "ja": "### OS 環境を選択できますか？\n\n現在、プラットフォームでは Ubuntu 系列の OS 環境と Windows Server 2022 を提供しています。一般的な用途では、Ubuntu を優先して選択することをおすすめします。その他の OS が必要な場合は、[お問い合わせ](#聯繫我們)から要件をご連絡ください。評価いたします。"
  },
  "f8a3bfb93e4a7100": {
   "zh": "### Windows 環境是否可能出現遠端操作卡頓或不穩定？\n\nWindows 在遠端桌面操作下可能受網路、圖形介面與工作負載影響而出現卡頓。若任務不依賴 Windows，建議優先使用 Linux 環境，以取得更穩定的訓練與推論體驗。",
   "en": "### Can the Windows environment experience lag or instability during remote operation?\n\nWhen operated through remote desktop, Windows may lag due to network conditions, the graphical interface, and workload. If your task does not depend on Windows, we recommend using a Linux environment for a more stable training and inference experience.",
-  "ja": "### Windows 環境ではリモート操作が重くなったり不安定になったりしますか？\n\nWindows をリモートデスクトップで操作する場合、ネットワーク、グラフィカルインターフェース、ワークロードの影響で動作が重くなることがあります。Windows が必須でないタスクであれば、より安定したトレーニング・推論のために Linux 環境の利用をおすすめします。"
+  "ja": "### Windows 環境ではリモート操作が重くなったり不安定になったりしますか？\n\nWindows をリモートデスクトップで操作する場合、ネットワーク、グラフィカルインターフェース、ワークロードの影響で動作が重くなることがあります。Windows が必須でないタスクであれば、より安定したトレーニングと推論のために Linux 環境を優先して使用することをおすすめします。"
  },
  "68694986f10c9901": {
   "zh": "### NVIDIA Driver 可以由客戶自行更新嗎？\n\n視實例類型而定：\n\n- Container 類型實例暫不支援自行更換 NVIDIA Driver。\n- VM 類型實例可由客戶自行下載並更新 Driver；如有需要，平台可提供技術支援與 NVIDIA 官方下載連結。",
-  "en": "### Can I update the NVIDIA Driver myself?\n\nIt depends on the instance type:\n\n- Container instances do not currently support changing the NVIDIA Driver.\n- On VM instances, you can download and update the Driver yourself. If needed, the platform can provide technical support and the official NVIDIA download link.",
-  "ja": "### NVIDIA Driver を自分で更新できますか？\n\nインスタンスの種類によって異なります：\n\n- Container タイプのインスタンスでは、NVIDIA Driver を自分で変更することは現在できません。\n- VM タイプのインスタンスでは、ご自身で Driver をダウンロードして更新できます。必要に応じて、プラットフォームから技術サポートや NVIDIA 公式のダウンロードリンクを提供いたします。"
+  "en": "### Can customers update the NVIDIA Driver themselves?\n\nThis depends on the instance type:\n\n- Container instances do not currently support replacing the NVIDIA Driver yourself.\n- For VM instances, customers can download and update the Driver themselves. If needed, the platform can provide technical support and the official NVIDIA download link.",
+  "ja": "### NVIDIA Driver はお客様自身で更新できますか？\n\nインスタンスの種類によって異なります：\n\n- Container タイプのインスタンスは、現在 NVIDIA Driver を自身で変更することには対応していません。\n- VM タイプのインスタンスでは、お客様自身で Driver をダウンロードして更新できます。必要に応じて、プラットフォームが技術サポートおよび NVIDIA 公式ダウンロードリンクを提供できます。"
  },
- "41afe4d138cdc897": {
-  "zh": "### 是否可以即時查看 GPU/CPU 使用率、記憶體與硬碟等資訊？\n\n可以。實例建立後，實例頁面提供 `Monitor` 功能，可查看 CPU/GPU 使用率、GPU 記憶體、系統記憶體、硬碟空間等指標走勢。\n\n![ ](../../../../../docs/docs-images/p29/02.png)",
-  "en": "### Can I view GPU/CPU usage, memory, and disk information in real time?\n\nYes. After an instance is created, the instance page provides a `Monitor` feature where you can view trends for CPU/GPU utilization, GPU memory, system memory, disk space, and other metrics.\n\n![ ](../docs-images/p29/02.png)",
-  "ja": "### GPU/CPU 使用率、メモリ、ディスクなどの情報をリアルタイムで確認できますか？\n\nできます。インスタンス作成後、インスタンスページの `Monitor` 機能で、CPU/GPU 使用率、GPU メモリ、システムメモリ、ディスク容量などの推移を確認できます。\n\n![ ](../../../../../docs/docs-images/p29/02.png)"
+ "89a2680146fdc30b": {
+  "zh": "### 是否可以即時查看 GPU/CPU 使用率、記憶體與硬碟等資訊？\n\n可以。實例建立後，實例頁面提供 Monitor 功能，可查看 CPU/GPU 使用率、GPU 記憶體、系統記憶體、硬碟空間等指標走勢。",
+  "en": "### Can I view GPU/CPU utilization, memory, disk, and other information in real time?\n\nYes. After an instance is created, the Monitor feature on the instance page lets you view trends for metrics such as CPU/GPU utilization, GPU memory, system memory, and disk space.",
+  "ja": "### GPU/CPU 使用率、メモリ、ディスクなどの情報をリアルタイムで確認できますか？\n\nはい。インスタンスの作成後、インスタンスページの Monitor 機能で、CPU/GPU 使用率、GPU メモリ、システムメモリ、ディスク容量などの指標の推移を確認できます。"
  },
  "cedbaac0cdc1155f": {
   "zh": "## 連線與連接埠",
@@ -56,128 +56,118 @@
  },
  "5aed6733b4a6eb99": {
   "zh": "### 支援哪些遠端連線方式？\n\nUbuntu 實例支援 SSH 與 JupyterLab；Windows 實例支援 RDP。建議優先使用平台提供的連線方式。若需要其他連線工具，可登入實例後自行安裝相關服務。",
-  "en": "### Which remote connection methods are supported?\n\nUbuntu instances support SSH and JupyterLab; Windows instances support RDP. We recommend using the connection methods provided by the platform. If you need other connection tools, you can install the related services yourself after logging in to the instance.",
-  "ja": "### どのようなリモート接続方法に対応していますか？\n\nUbuntu インスタンスは SSH と JupyterLab、Windows インスタンスは RDP に対応しています。プラットフォームが提供する接続方法の利用をおすすめします。その他の接続ツールが必要な場合は、インスタンスにログインした後、関連サービスをご自身でインストールしてください。"
+  "en": "### Which remote connection methods are supported?\n\nUbuntu instances support SSH and JupyterLab, while Windows instances support RDP. We recommend using the connection methods provided by the platform. If you need other connection tools, you can install the relevant services after logging in to the instance.",
+  "ja": "### どのリモート接続方法に対応していますか？\n\nUbuntu インスタンスは SSH と JupyterLab に、Windows インスタンスは RDP に対応しています。プラットフォームが提供する接続方法を優先してご利用ください。他の接続ツールが必要な場合は、インスタンスにログイン後、関連サービスを自身でインストールできます。"
  },
  "c15414744aa88e80": {
   "zh": "### RDP 連線網址中的 `tw-02.access.glows.ai` 是否代表實例所在區域？\n\n不一定。連線網址中的 `tw-02` 可能是存取節點代碼，不代表實際運算主機所在區域。請以實例頁面顯示的部署區域為準。",
-  "en": "### Does `tw-02.access.glows.ai` in the RDP connection URL indicate the instance's region?\n\nNot necessarily. The `tw-02` in the connection URL may be an access node code and does not indicate the region of the actual compute host. Please refer to the deployment region shown on the instance page.",
-  "ja": "### RDP 接続 URL の `tw-02.access.glows.ai` は、インスタンスのリージョンを表していますか？\n\n必ずしもそうではありません。接続 URL の `tw-02` はアクセスノードのコードである場合があり、実際の計算ホストのリージョンを表すものではありません。インスタンスページに表示されるデプロイリージョンをご確認ください。"
+  "en": "### Does `tw-02.access.glows.ai` in the RDP connection URL indicate the region where the instance is located?\n\nNot necessarily. The `tw-02` in the connection URL may be an access node code and does not represent the region where the actual compute host is located. Please refer to the deployment region shown on the instance page.",
+  "ja": "### RDP 接続 URL 内の `tw-02.access.glows.ai` は、インスタンスが配置されているリージョンを示していますか？\n\n必ずしもそうとは限りません。接続 URL 内の `tw-02` はアクセスノードのコードである可能性があり、実際のコンピュートホストが配置されているリージョンを示すものではありません。インスタンスページに表示されるデプロイリージョンをご参照ください。"
  },
- "cf5439c184c46c67": {
-  "zh": "### 為何 SSH 閒置一段時間就自動斷線，出現「closed by remote host」或「Broken pipe」，要怎麼避免？\n\n通常是網路波動或長時間沒操作造成的。實例本身照常運行。\n\n連線時加上 keepalive 設定，讓電腦定期送訊號給伺服器，連線就不會因為太久沒動作被切斷：\n\n```bash\nssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 -p <port> glows@<host>\n```\n\n每 30 秒送一次，連續 6 次（約 3 分鐘）沒有回應才判定斷線。",
-  "en": "### Why does SSH disconnect after being idle for a while, showing \"closed by remote host\" or \"Broken pipe\"? How can I prevent it?\n\nThis is usually caused by network fluctuations or a long period of inactivity. The instance itself keeps running normally.\n\nAdd keepalive settings when connecting so that your computer periodically sends signals to the server, and the connection will not be dropped for being idle too long:\n\n```bash\nssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 -p <port> glows@<host>\n```\n\nA signal is sent every 30 seconds, and the connection is considered lost only after 6 consecutive missed responses (about 3 minutes).",
-  "ja": "### SSH がしばらく操作しないと切断され、「closed by remote host」や「Broken pipe」と表示されます。どうすれば防げますか？\n\n通常、ネットワークの揺らぎや長時間の無操作が原因です。インスタンス自体は通常どおり稼働しています。\n\n接続時に keepalive の設定を追加すると、PC から定期的にサーバーへ信号が送られ、長時間操作しなくても接続が切れにくくなります：\n\n```bash\nssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 -p <port> glows@<host>\n```\n\n30 秒ごとに信号を送り、6 回連続（約 3 分）応答がない場合にのみ切断と判定します。"
+ "e001025e20c5115d": {
+  "zh": "### 為何SSH 閒置一段時間就自動斷線，出現「closed by remote host」或「Broken pipe」，要怎麼避免？\n\n通常是網路波動或長時間沒操作造成的。實例本身照常運行。\n\n連線時加上 keepalive 設定，讓電腦定期送訊號給伺服器，連線就不會因為太久沒動作被切斷：\n\n```bash\nssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 -p <port> glows@<host>\n```\n\n每 30 秒送一次，連續 6 次（約 3 分鐘）沒有回應才判定斷線。",
+  "en": "### Why does SSH automatically disconnect after being idle for a while, showing \"closed by remote host\" or \"Broken pipe\", and how can I prevent this?\n\nThis is usually caused by network fluctuations or a long period of inactivity. The instance itself continues to run normally.\n\nAdd keepalive settings when connecting so that your computer periodically sends signals to the server. This prevents the connection from being disconnected due to inactivity:\n\n```bash\nssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 -p <port> glows@<host>\n```\n\nA signal is sent every 30 seconds. The connection is considered disconnected only after 6 consecutive missed responses (about 3 minutes).",
+  "ja": "### SSH がしばらくアイドル状態になると自動的に切断され、「closed by remote host」または「Broken pipe」と表示されるのはなぜですか？また、どうすれば防げますか？\n\n通常は、ネットワークの変動または長時間操作していないことが原因です。インスタンス自体は通常どおり稼働を続けます。\n\n接続時に keepalive 設定を追加すると、コンピューターが定期的にサーバーへ信号を送信します。これにより、長時間操作していないことによる接続切断を防げます：\n\n```bash\nssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 -p <port> glows@<host>\n```\n\n30 秒ごとに 1 回送信され、連続 6 回（約 3 分間）応答がない場合にのみ、切断と判定されます。"
  },
- "089399b148719897": {
-  "zh": "### 服務在實例裡跑起來了，外面要怎麼連？（例如 8000 port）\n\n1. 服務的 host 要設成 `0.0.0.0`。設成 `localhost` 或 `127.0.0.1` 的話，只有機器自己連得到。\n2. 到實例頁按 `New Port Forwarding`，填服務的 port（例如 8000），勾選 HTTPS，就會產生對外網址。\n\n補充：點擊 `Copy` 後取得的網址使用的是平台分配的對外 port（例如 23456），而不是 8000。\n\n![ ](../../../../../docs/docs-images/p29/03.png)",
-  "en": "### My service is running inside the instance. How do I access it from outside? (e.g., port 8000)\n\n1. Set the service host to `0.0.0.0`. If it is set to `localhost` or `127.0.0.1`, only the machine itself can reach it.\n2. On the instance page, click `New Port Forwarding`, enter the service port (e.g., 8000), and check HTTPS. A public URL will be generated.\n\nNote: The URL you get after clicking `Copy` uses an assigned external port (e.g., 23456) rather than port 8000.\n\n![ ](../docs-images/p29/03.png)",
-  "ja": "### インスタンス内でサービスを起動しました。外部からどのように接続しますか？（例：8000 番ポート）\n\n1. サービスの host を `0.0.0.0` に設定してください。`localhost` や `127.0.0.1` に設定すると、マシン自身からしか接続できません。\n2. インスタンスページで `New Port Forwarding` をクリックし、サービスのポート（例：8000）を入力して HTTPS にチェックを入れると、外部公開用の URL が生成されます。\n\n補足：`Copy` をクリックして取得した URL では、8000 ではなくプラットフォームが割り当てた外部ポート（例：23456）が使われます。\n\n![ ](../../../../../docs/docs-images/p29/03.png)"
+ "1265c0f6ba66e5e4": {
+  "zh": "### 服務在實例裡跑起來了，外面要怎麼連？（例如 8000 port）\n\n1. 服務的 host 要設成 `0.0.0.0`。設成 `localhost` 或 `127.0.0.1` 的話，只有機器自己連得到。\n2. 到實例頁按 New Port Forwarding，填服務的 port（例如 8000），勾選 HTTPS，就會產生對外網址。\n\n補充：網址裡的 port 不會是 8000，而是像例如 `:23456` 這樣（如圖：點擊copy之後，的網址不會是8000）。平台會把機器裡的 port 對應到另一個沒人用的 port，避免大家都用 8000 的衝突。",
+  "en": "### A service is running in my instance. How can I access it externally? (For example, port 8000)\n\n1. Set the service host to `0.0.0.0`. If it is set to `localhost` or `127.0.0.1`, only the machine itself can connect to it.\n2. On the instance page, click New Port Forwarding, enter the service port (for example, 8000), and select HTTPS to generate a public URL.\n\nNote: The port in the URL will not be 8000. It will look like `:23456` (as shown in the image: after clicking Copy, the URL will not use 8000). The platform maps the port on the machine to another unused port to prevent conflicts when everyone uses 8000.",
+  "ja": "### インスタンス内でサービスを起動しました。外部からはどのように接続できますか？（例：8000 番ポート）\n\n1. サービスの host を `0.0.0.0` に設定します。`localhost` または `127.0.0.1` に設定した場合、そのマシン自身からしか接続できません。\n2. インスタンスページで New Port Forwarding をクリックし、サービスのポート（例：8000）を入力して HTTPS を選択すると、外部公開 URL が生成されます。\n\n補足：URL 内のポートは 8000 ではなく、`:23456` のようになります（画像のとおり：Copy をクリックした後の URL は 8000 にはなりません）。プラットフォームは、全員が 8000 を使用した際の競合を避けるため、マシン内のポートを別の未使用ポートに割り当てます。"
  },
- "9237a43f656bbd1a": {
-  "zh": "### 如何讓我的實例啟動時就有對外開放的 port？\n\n用 SDK 建立實例時，在 `ports` 帶上要開的 port，例如：\n\n```json\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2}]\"\n```\n\n實例 Running 後，平台的 `Access` 分頁也會出現這個 port，查詢實例 API 回傳的 `accesses` 裡也有對應網址（例如：`https://tw-07.access.glows.ai:23456?token=xxxxxxx`）。\n\n注意：機器裡的服務仍是 8000，但對外網址裡的 port 由平台分配，例如 `:23456`。",
-  "en": "### How can my instance have a publicly exposed port as soon as it starts?\n\nWhen creating an instance with the SDK, include the port you want to open in `ports`, for example:\n\n```json\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2}]\"\n```\n\nOnce the instance is Running, this port will also appear in the `Access` tab on the platform, and the `accesses` field returned by the instance query API will contain the corresponding URL (for example: `https://tw-07.access.glows.ai:23456?token=xxxxxxx`).\n\nNote: The service inside the machine still uses 8000, but the port in the public URL is assigned by the platform, for example `:23456`.",
-  "ja": "### インスタンス起動時から外部公開ポートを開いておくにはどうすればよいですか？\n\nSDK でインスタンスを作成する際、`ports` に開きたいポートを指定します。例：\n\n```json\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2}]\"\n```\n\nインスタンスが Running になると、プラットフォームの `Access` タブにもこのポートが表示され、インスタンス取得 API のレスポンスの `accesses` にも対応する URL が含まれます（例：`https://tw-07.access.glows.ai:23456?token=xxxxxxx`）。\n\n注意：マシン内のサービスは 8000 のままですが、外部公開 URL のポートはプラットフォームが割り当てます（例：`:23456`）。"
+ "96a09c1a9d58878b": {
+  "zh": "### 如何讓我的實例啟動時就有對外開放的 port？\n\n用 SDK 建立實例時，在 `ports` 帶上要開的 port，例如：\n\n```json\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2}]\"\n```\n\n實例 Running 後，平台的 Access 分頁也會出現這個 port，查詢實例 API 回傳的 `accesses` 裡也有對應網址（例如：`https://tw-07.access.glows.ai:23456?token=xxxxxxx`）。\n\n注意：機器裡的服務仍是 8000，但對外網址裡的 port 由平台分配，例如 `:23456`。",
+  "en": "### How can I make a port publicly available when my instance starts?\n\nWhen creating an instance with the SDK, include the port to open in `ports`, for example:\n\n```json\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2}]\"\n```\n\nAfter the instance is Running, this port will also appear in the platform's Access tab. The corresponding URL is also included in `accesses` returned by the instance query API (for example: `https://tw-07.access.glows.ai:23456?token=xxxxxxx`).\n\nNote: The service inside the machine still uses port 8000, but the port in the public URL is assigned by the platform, for example, `:23456`.",
+  "ja": "### インスタンスの起動時に外部公開するポートを設定するにはどうすればよいですか？\n\nSDK でインスタンスを作成する際、`ports` に開放するポートを指定します。例：\n\n```json\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2}]\"\n```\n\nインスタンスが Running になると、プラットフォームの Access タブにもこのポートが表示されます。インスタンス照会 API が返す `accesses` にも対応する URL が含まれます（例：`https://tw-07.access.glows.ai:23456?token=xxxxxxx`）。\n\n注意：マシン内のサービスは引き続き 8000 番ポートを使用しますが、外部公開 URL 内のポートはプラットフォームによって割り当てられます。例：`:23456`。"
  },
- "8dde29f6bb829cb1": {
-  "zh": "### 怎樣可以讓我的服務固定網址？\n\n可以使用 Bind IP 並透過 SDK API 開啟機器：在建立實例時帶入 `public_ip_id`，再在 `ports` 裡設定 `exposePort`，指定對外的 port。\n\n例如：\n\n```json\n\"public_ip_id\": \"net-xxxxxxxx\",\n\"region_name\": \"TW-03\",\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2,\\\"exposePort\\\":18080}]\"\n```\n\n位址會是「Bind IP:exposePort」，例如 `11.11.11.11:18080`。實例釋放後用同樣設定重建，位址不變。\n\n注意：\n\n- 釋放 Public IP 後再重新建立，URL 會重新分配，所以使用過程中需維持 Public IP 運行。\n- 同一個 IP 的同一個 `exposePort` 只能給一台實例使用。",
-  "en": "### How can I give my service a fixed URL?\n\nYou can use Bind IP and start the machine through the SDK API: include `public_ip_id` when creating the instance, and set `exposePort` in `ports` to specify the public port.\n\nFor example:\n\n```json\n\"public_ip_id\": \"net-xxxxxxxx\",\n\"region_name\": \"TW-03\",\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2,\\\"exposePort\\\":18080}]\"\n```\n\nThe address will be \"Bind IP:exposePort\", for example `11.11.11.11:18080`. After the instance is released, recreating it with the same settings keeps the address unchanged.\n\nNote:\n\n- If you release the Public IP and create it again, the URL will be reassigned, so keep the Public IP active while you are using it.\n- The same `exposePort` on the same IP can only be used by one instance.",
-  "ja": "### サービスの URL を固定するにはどうすればよいですか？\n\nBind IP を使用し、SDK API でマシンを起動します。インスタンス作成時に `public_ip_id` を指定し、`ports` で `exposePort` を設定して外部公開ポートを指定してください。\n\n例：\n\n```json\n\"public_ip_id\": \"net-xxxxxxxx\",\n\"region_name\": \"TW-03\",\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2,\\\"exposePort\\\":18080}]\"\n```\n\nアドレスは「Bind IP:exposePort」となり、例えば `11.11.11.11:18080` のようになります。インスタンスを解放した後も、同じ設定で再作成すればアドレスは変わりません。\n\n注意：\n\n- Public IP を解放してから再作成すると、URL は再割り当てされます。利用中は Public IP を維持してください。\n- 同じ IP の同じ `exposePort` は、1 台のインスタンスでしか使用できません。"
+ "ddb99badfdd7b8e6": {
+  "zh": "### 怎樣可以讓我的服務固定網址？\n\n可以使用bind ip並使用sdk api開啟機器，在建立實例時帶 `public_ip_id`，再在 `ports` 裡設 `exposePort`指定對外的port。\n\n例如：\n\n```json\n\"public_ip_id\": \"net-xxxxxxxx\",\n\"region_name\": \"TW-03\",\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2,\\\"exposePort\\\":18080}]\"\n```\n\n位址會是「Bind IP:exposePort」，例如 `11.11.11.11:18080`。實例釋放後用同樣設定重建，位址不變。\n\n注意：\n\n- 釋放public ip再建立後，url會重新分配，所以使用過程中需維持public ip運行\n- 同一個 IP 的同一個 `exposePort` 只能給一台實例用",
+  "en": "### How can I assign a fixed URL to my service?\n\nYou can use Bind IP and start the machine with the SDK API. Include `public_ip_id` when creating the instance, then specify the public port with `exposePort` in `ports`.\n\nFor example:\n\n```json\n\"public_ip_id\": \"net-xxxxxxxx\",\n\"region_name\": \"TW-03\",\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2,\\\"exposePort\\\":18080}]\"\n```\n\nThe address will be \"Bind IP:exposePort\", for example `11.11.11.11:18080`. If you release the instance and recreate it with the same settings, the address will remain unchanged.\n\nNote:\n\n- If you release the Public IP and create it again, the URL will be reassigned. Keep the Public IP active while using it.\n- The same `exposePort` on the same IP can only be used by one instance.",
+  "ja": "### サービスに固定 URL を設定するにはどうすればよいですか？\n\nBind IP を使用し、SDK API でマシンを起動できます。インスタンスの作成時に `public_ip_id` を指定し、`ports` 内の `exposePort` で外部公開するポートを指定します。\n\n例：\n\n```json\n\"public_ip_id\": \"net-xxxxxxxx\",\n\"region_name\": \"TW-03\",\n\"ports\": \"[{\\\"port\\\":8000,\\\"protocol\\\":2,\\\"exposePort\\\":18080}]\"\n```\n\nアドレスは「Bind IP:exposePort」となります。例えば、`11.11.11.11:18080` です。インスタンスを解放した後、同じ設定で再作成した場合も、アドレスは変わりません。\n\n注意：\n\n- Public IP を解放して再作成すると、URL は再割り当てされます。そのため、使用中は Public IP を維持する必要があります。\n- 同じ IP の同じ `exposePort` は、1 台のインスタンスでのみ使用できます。"
  },
  "f6e2189101495a70": {
   "zh": "### 實例關機或重啟後 IP/DNS 會變更嗎？\n\n可能會。若需要更穩定的服務入口，建議使用 Auto Deploy 固定服務連結，並由您自行設計流量分配策略。",
-  "en": "### Will the IP/DNS change after an instance is shut down or restarted?\n\nIt may. If you need a more stable service entry point, we recommend using the fixed service link provided by Auto Deploy and designing your own traffic distribution strategy.",
-  "ja": "### インスタンスをシャットダウンまたは再起動すると、IP/DNS は変わりますか？\n\n変わる可能性があります。より安定したサービスの入口が必要な場合は、Auto Deploy の固定サービスリンクを利用し、トラフィック分散の仕組みはご自身で設計することをおすすめします。"
+  "en": "### Will the IP/DNS change after an instance is shut down or restarted?\n\nIt may change. If you need a more stable service endpoint, we recommend using Auto Deploy to fix the service link and designing your own traffic distribution strategy.",
+  "ja": "### インスタンスのシャットダウンまたは再起動後に IP/DNS は変更されますか？\n\n変更される場合があります。より安定したサービスの入口が必要な場合は、Auto Deploy を使用してサービスリンクを固定し、ご自身でトラフィック分散戦略を設計することをおすすめします。"
  },
  "42bc4b0e2bd8b1a9": {
   "zh": "## DataDrive",
   "en": "## DataDrive",
   "ja": "## DataDrive"
  },
- "4a61f282e8dec4d2": {
-  "zh": "### 實例釋放或租期結束後，實例硬碟上的資料會消失嗎？\n\n會。實例硬碟僅在實例運作期間有效，釋放後資料會被清除。\n\n建議將重要資料存放於 DataDrive；如需保留環境或已安裝軟體，請在釋放實例前建立 Snapshot。若不使用平台儲存，也可在釋放前透過 `scp` 等方式下載至本機。",
-  "en": "### Will data on the instance disk disappear after the instance is released or the rental period ends?\n\nYes. The instance disk is only valid while the instance is running and is cleared after release.\n\nWe recommend storing important data on DataDrive. If you need to keep your environment or installed software, create a Snapshot before releasing the instance. If you don't use platform storage, you can also download data to your local machine with tools such as `scp` before releasing.",
-  "ja": "### インスタンスを解放した後やレンタル期間が終了した後、インスタンスのディスク上のデータは消えますか？\n\n消えます。インスタンスのディスクはインスタンスの稼働中のみ有効で、解放後にデータは削除されます。\n\n重要なデータは DataDrive に保存することをおすすめします。環境やインストール済みのソフトウェアを残したい場合は、インスタンスを解放する前に Snapshot を作成してください。プラットフォームのストレージを使わない場合は、解放前に `scp` などでローカルにダウンロードすることもできます。"
- },
- "95d7c699c4ad1345": {
-  "zh": "### 是否支援關閉實例後停止運算費用，只保留儲存費用？\n\n支援。當您暫時不需要執行訓練或推論任務時，可以釋放實例（Instance）以停止 GPU 運算資源計費，並透過 DataDrive 與 Snapshot 保留需要的資料或環境。\n\n- 模型、資料集、程式碼等資料型檔案，建議存放於 DataDrive。DataDrive 支援在不啟動實例的情況下上傳與下載資料。\n- Python 套件、系統軟體、環境設定等需要下次沿用的內容，建議在釋放實例前按一下 `Take Snapshot` 建立環境快照。\n- Snapshot 會保存 DataDrive 以外的實例內部變更。Snapshot 越小，後續從快照建立新實例通常越快。\n\nDataDrive 與 Snapshot 需在 Storage Space 頁面購買儲存方案。您可依實際需求分配 DataDrive 與 Snapshot 的容量。",
-  "en": "### Can I stop compute charges by shutting down an instance and keep only storage charges?\n\nYes. When you don't need to run training or inference tasks for a while, you can release the instance to stop GPU compute billing, and keep the data or environment you need through DataDrive and Snapshot.\n\n- Data files such as models, datasets, and code are best stored on DataDrive. DataDrive supports uploading and downloading data without starting an instance.\n- For content you want to reuse next time, such as Python packages, system software, and environment settings, we recommend clicking `Take Snapshot` before releasing the instance to create an environment snapshot.\n- A Snapshot saves changes inside the instance other than DataDrive. The smaller the Snapshot, the faster it usually is to create a new instance from it.\n\nDataDrive and Snapshot require purchasing a storage plan on the Storage Space page. You can allocate DataDrive and Snapshot capacity based on your actual needs.",
-  "ja": "### インスタンスを停止して計算費用を止め、ストレージ費用だけにすることはできますか？\n\nできます。トレーニングや推論のタスクをしばらく実行しない場合は、インスタンス（Instance）を解放して GPU の計算費用を止め、必要なデータや環境は DataDrive と Snapshot で保持できます。\n\n- モデル、データセット、コードなどのデータファイルは、DataDrive に保存することをおすすめします。DataDrive は、インスタンスを起動せずにデータのアップロード・ダウンロードができます。\n- Python パッケージ、システムソフトウェア、環境設定など次回も使いたい内容は、インスタンスを解放する前に `Take Snapshot` をクリックして環境の Snapshot を作成することをおすすめします。\n- Snapshot には、DataDrive 以外のインスタンス内部の変更が保存されます。Snapshot が小さいほど、Snapshot から新しいインスタンスを作成する速度は通常速くなります。\n\nDataDrive と Snapshot を利用するには、Storage Space ページでストレージプランを購入する必要があります。DataDrive と Snapshot の容量は、実際の必要に応じて割り当てられます。"
- },
  "fa02340f7adef66d": {
   "zh": "### 哪裡可以看到已上傳到 DataDrive 的檔案？\n\n建立實例時選擇掛載 DataDrive。登入實例後，即可在 `/datadrive` 目錄查看檔案。\n\n```bash\nls /datadrive\n```",
-  "en": "### Where can I see the files I uploaded to DataDrive?\n\nChoose to mount DataDrive when creating the instance. After logging in to the instance, you can view the files in the `/datadrive` directory.\n\n```bash\nls /datadrive\n```",
-  "ja": "### DataDrive にアップロードしたファイルはどこで確認できますか？\n\nインスタンス作成時に DataDrive のマウントを選択してください。インスタンスにログインすると、`/datadrive` ディレクトリでファイルを確認できます。\n\n```bash\nls /datadrive\n```"
+  "en": "### Where can I view files uploaded to DataDrive?\n\nSelect to mount DataDrive when creating an instance. After logging in to the instance, you can view the files in the `/datadrive` directory.\n\n```bash\nls /datadrive\n```",
+  "ja": "### DataDrive にアップロードしたファイルはどこで確認できますか？\n\nインスタンスの作成時に DataDrive をマウントするよう選択します。インスタンスにログイン後、`/datadrive` ディレクトリでファイルを確認できます。\n\n```bash\nls /datadrive\n```"
  },
  "5c5904ae8dfbf9c1": {
   "zh": "### 用 SDK 建立實例時，要怎麼指定掛載 DataDrive？\n\n不需要另外指定。用 SDK 建立的實例會預設掛載 DataDrive，開機後在 `/datadrive` 就能使用。",
-  "en": "### When creating an instance with the SDK, how do I specify that DataDrive should be mounted?\n\nYou don't need to specify it. Instances created with the SDK mount DataDrive by default, and it is available at `/datadrive` after boot.",
-  "ja": "### SDK でインスタンスを作成する場合、DataDrive のマウントはどう指定しますか？\n\n指定は不要です。SDK で作成したインスタンスにはデフォルトで DataDrive がマウントされ、起動後に `/datadrive` で利用できます。"
+  "en": "### How do I specify mounting DataDrive when creating an instance with the SDK?\n\nNo additional specification is needed. Instances created with the SDK mount DataDrive by default, and you can use it at `/datadrive` after startup.",
+  "ja": "### SDK でインスタンスを作成する際、DataDrive のマウントを指定するにはどうすればよいですか？\n\n追加の指定は不要です。SDK で作成したインスタンスには、デフォルトで DataDrive がマウントされます。起動後、`/datadrive` で使用できます。"
  },
- "5a92199430e7532f": {
-  "zh": "### 為什麼掛載 DataDrive 之後，要重新設定權限才能讀取？\n\n通常不需要設定權限，因為預設的 `glows` 使用者本來就有 DataDrive 的讀寫權限，直接讀取即可。\n\n需要另外設定的情況，通常是另外建立了其他使用者，或工具用其他使用者身分執行，例如把 DataDrive 的資料夾連結到 VM 給內部工具讀取。\n\n這種情況可以把使用者、權限和連結都設定好之後做一次 Snapshot，之後用這個快照開機，就不用每次重新設定。",
-  "en": "### Why do I need to reconfigure permissions to read DataDrive after mounting it?\n\nUsually you don't need to configure permissions, because the default `glows` user already has read and write access to DataDrive and can read it directly.\n\nAdditional setup is usually only required when you have created other users, or when a tool runs as another user, for example when linking a DataDrive folder into the VM for an internal tool to read.\n\nIn this case, you can set up the users, permissions, and links, then take a Snapshot. Booting from this snapshot afterwards means you won't need to reconfigure them each time.",
-  "ja": "### DataDrive をマウントした後、読み取るために権限を設定し直す必要があるのはなぜですか？\n\n通常、権限の設定は不要です。デフォルトの `glows` ユーザーは DataDrive の読み書き権限を持っているため、そのまま読み取れます。\n\n追加の設定が必要になるのは、通常、別のユーザーを作成した場合や、ツールが別のユーザーとして実行される場合です。例えば、DataDrive のフォルダを VM 内にリンクして社内ツールに読み込ませる場合などです。\n\nこのような場合は、ユーザー、権限、リンクをすべて設定した後に Snapshot を作成しておけば、以後その Snapshot から起動することで毎回設定し直す必要がなくなります。"
+ "5eef7d5b646bc531": {
+  "zh": "### 為什麼掛載 DataDrive 之後，要重新設定權限才能讀取？\n\n通常不需要設定權限，因為預設的 glows 使用者本來就有 DataDrive 的讀寫權限，直接讀取即可。\n\n需要另外設定的情況，通常是另外建立了其他使用者，或工具用其他使用者身分執行，例如把 DataDrive 的資料夾連結到 VM 給內部工具讀取。\n\n這種情況可以把使用者、權限和連結都設定好之後做一次 Snapshot，之後用這個快照開機，就不用每次重新設定。",
+  "en": "### Why do I need to reset permissions to read DataDrive after mounting it?\n\nUsually, you do not need to set permissions because the default glows user already has read and write access to DataDrive and can read it directly.\n\nAdditional configuration is usually needed only when you create other users or when tools run under another user, for example, when linking a DataDrive folder to a VM for internal tools to read.\n\nIn this case, you can configure the users, permissions, and links, then take a Snapshot. When you start an instance from this Snapshot later, you will not need to configure them again each time.",
+  "ja": "### DataDrive をマウントした後、読み取りのために権限を再設定する必要があるのはなぜですか？\n\n通常、権限を設定する必要はありません。デフォルトの glows ユーザーには、すでに DataDrive の読み取り・書き込み権限があり、そのまま読み取れます。\n\n追加設定が必要になるのは、他のユーザーを作成した場合や、ツールを別のユーザーとして実行する場合です。例えば、内部ツールで読み取るために DataDrive のフォルダを VM にリンクする場合です。\n\nこの場合は、ユーザー、権限、リンクをすべて設定した後に Snapshot を作成できます。以後、この Snapshot から起動すれば、毎回再設定する必要はありません。"
  },
  "afbd12cf5a276453": {
   "zh": "### 多台實例可以共用同一個 DataDrive 嗎？\n\n可以。同一區域內的實例可透過掛載 DataDrive 共用資料。建議在正式任務前先建立測試實例，確認映像檔環境、路徑與權限都符合您的工作流程。",
-  "en": "### Can multiple instances share the same DataDrive?\n\nYes. Instances in the same region can share data by mounting DataDrive. Before running production tasks, we recommend creating a test instance to confirm that the image environment, paths, and permissions fit your workflow.",
-  "ja": "### 複数のインスタンスで同じ DataDrive を共有できますか？\n\nできます。同じリージョン内のインスタンスは、DataDrive をマウントすることでデータを共有できます。本番タスクの前にテスト用インスタンスを作成し、イメージの環境、パス、権限がワークフローに合っているか確認することをおすすめします。"
+  "en": "### Can multiple instances share the same DataDrive?\n\nYes. Instances in the same region can share data by mounting DataDrive. Before running production tasks, we recommend creating a test instance to confirm that the Image environment, paths, and permissions match your workflow.",
+  "ja": "### 複数のインスタンスで同じ DataDrive を共有できますか？\n\nはい。同じリージョン内のインスタンスは、DataDrive をマウントしてデータを共有できます。本番タスクの前にテスト用インスタンスを作成し、イメージ環境、パス、権限がワークフローに合っていることを確認することをおすすめします。"
  },
  "c582c535fc86560b": {
   "zh": "### 已啟動的 VM 可以新增或掛載 DataDrive 嗎？\n\n目前不支援在已啟動的實例上新增掛載 DataDrive。請在建立實例時選擇需要掛載的 DataDrive。",
-  "en": "### Can I add or mount DataDrive on a VM that is already running?\n\nAdding a DataDrive mount to a running instance is not currently supported. Please select the DataDrive you need when creating the instance.",
-  "ja": "### 起動済みの VM に DataDrive を追加またはマウントできますか？\n\n起動済みのインスタンスに DataDrive のマウントを追加することは、現在サポートしていません。インスタンス作成時に、マウントする DataDrive を選択してください。"
+  "en": "### Can I add or mount DataDrive to an already running VM?\n\nCurrently, adding a DataDrive mount to an already running instance is not supported. Please select the DataDrive you need to mount when creating the instance.",
+  "ja": "### 起動済みの VM に DataDrive を追加またはマウントできますか？\n\n現在、起動済みのインスタンスに DataDrive のマウントを追加することはできません。インスタンスの作成時に、マウントする必要がある DataDrive を選択してください。"
  },
  "854b3704e45c34a1": {
   "zh": "### 已掛載 DataDrive 的實例重開機後，`/datadrive` 目錄消失，資料會遺失嗎？\n\n不會。DataDrive 資料不會因實例重開機而遺失。若重開機後未自動掛載，可在實例內執行以下指令手動掛載：\n\n```bash\nsudo mount -t virtiofs DataDrive /datadrive\n```\n\n此情況通常是重啟過程中未觸發自動掛載。平台會持續優化相關流程。",
-  "en": "### After rebooting an instance with DataDrive mounted, the `/datadrive` directory disappeared. Is my data lost?\n\nNo. DataDrive data is not lost when the instance reboots. If it is not mounted automatically after a reboot, run the following command inside the instance to mount it manually:\n\n```bash\nsudo mount -t virtiofs DataDrive /datadrive\n```\n\nThis usually happens when automatic mounting is not triggered during the reboot. The platform will continue to improve this process.",
-  "ja": "### DataDrive をマウントしたインスタンスを再起動したら `/datadrive` ディレクトリが消えました。データは失われますか？\n\n失われません。インスタンスを再起動しても DataDrive のデータは失われません。再起動後に自動マウントされない場合は、インスタンス内で次のコマンドを実行して手動でマウントしてください：\n\n```bash\nsudo mount -t virtiofs DataDrive /datadrive\n```\n\nこれは通常、再起動時に自動マウントが実行されなかった場合に発生します。プラットフォームでは引き続き改善を進めています。"
+  "en": "### Will my data be lost if the `/datadrive` directory disappears after restarting an instance with DataDrive mounted?\n\nNo. DataDrive data will not be lost when an instance is restarted. If it is not mounted automatically after restarting, run the following command inside the instance to mount it manually:\n\n```bash\nsudo mount -t virtiofs DataDrive /datadrive\n```\n\nThis usually occurs because automatic mounting was not triggered during the restart process. The platform will continue to optimize the relevant process.",
+  "ja": "### DataDrive をマウントしたインスタンスを再起動した後、`/datadrive` ディレクトリが消えた場合、データは失われますか？\n\nいいえ。インスタンスを再起動しても DataDrive のデータは失われません。再起動後に自動でマウントされない場合は、インスタンス内で以下のコマンドを実行して手動でマウントしてください：\n\n```bash\nsudo mount -t virtiofs DataDrive /datadrive\n```\n\nこの状況は通常、再起動プロセス中に自動マウントが実行されなかったために発生します。プラットフォームでは関連するプロセスを継続的に最適化していきます。"
  },
  "eaa91a971ba62ff9": {
   "zh": "### 可以不啟動實例就上傳或下載資料嗎？\n\n可以。DataDrive 支援離線上傳與下載，不需要先啟動 GPU 實例。\n\n- DataDrive 教學影片：[https://www.youtube.com/watch?v=_MtYfNKQ3xA](https://www.youtube.com/watch?v=_MtYfNKQ3xA)\n- DataDrive PC 版：[https://glows.ai/datadrive](https://glows.ai/datadrive)",
-  "en": "### Can I upload or download data without starting an instance?\n\nYes. DataDrive supports offline upload and download without starting a GPU instance first.\n\n- DataDrive tutorial video: [https://www.youtube.com/watch?v=_MtYfNKQ3xA](https://www.youtube.com/watch?v=_MtYfNKQ3xA)\n- DataDrive PC app: [https://glows.ai/datadrive](https://glows.ai/datadrive)",
-  "ja": "### インスタンスを起動せずにデータをアップロード・ダウンロードできますか？\n\nできます。DataDrive はオフラインでのアップロード・ダウンロードに対応しており、GPU インスタンスを起動する必要はありません。\n\n- DataDrive チュートリアル動画：[https://www.youtube.com/watch?v=_MtYfNKQ3xA](https://www.youtube.com/watch?v=_MtYfNKQ3xA)\n- DataDrive PC 版：[https://glows.ai/datadrive](https://glows.ai/datadrive)"
+  "en": "### Can I upload or download data without starting an instance?\n\nYes. DataDrive supports offline uploads and downloads, so you do not need to start a GPU instance first.\n\n- DataDrive tutorial video: [https://www.youtube.com/watch?v=_MtYfNKQ3xA](https://www.youtube.com/watch?v=_MtYfNKQ3xA)\n- DataDrive PC version: [https://glows.ai/datadrive](https://glows.ai/datadrive)",
+  "ja": "### インスタンスを起動せずにデータをアップロードまたはダウンロードできますか？\n\nはい。DataDrive はオフラインでのアップロードとダウンロードに対応しているため、GPU インスタンスを先に起動する必要はありません。\n\n- DataDrive チュートリアル動画：[https://www.youtube.com/watch?v=_MtYfNKQ3xA](https://www.youtube.com/watch?v=_MtYfNKQ3xA)\n- DataDrive PC 版：[https://glows.ai/datadrive](https://glows.ai/datadrive)"
  },
  "c8cc7c89f34dafa3": {
   "zh": "### DataDrive 網頁版可以一次上傳整個資料夾嗎？\n\n目前 DataDrive 網頁版主要支援單一檔案上傳。若需要上傳整個資料夾，建議先壓縮為單一檔案後再上傳，或改用 DataDrive PC 版。\n\nDataDrive PC 版下載連結：[https://glows.ai/datadrive](https://glows.ai/datadrive)",
-  "en": "### Can the DataDrive web version upload an entire folder at once?\n\nThe DataDrive web version currently mainly supports single-file uploads. To upload an entire folder, we recommend compressing it into a single file first, or using the DataDrive PC app instead.\n\nDataDrive PC app download link: [https://glows.ai/datadrive](https://glows.ai/datadrive)",
-  "ja": "### DataDrive の Web 版でフォルダごとアップロードできますか？\n\n現在、DataDrive の Web 版は主に単一ファイルのアップロードに対応しています。フォルダごとアップロードしたい場合は、1 つのファイルに圧縮してからアップロードするか、DataDrive PC 版をご利用ください。\n\nDataDrive PC 版のダウンロードリンク：[https://glows.ai/datadrive](https://glows.ai/datadrive)"
+  "en": "### Can I upload an entire folder at once in the DataDrive web version?\n\nCurrently, the DataDrive web version primarily supports uploading individual files. To upload an entire folder, we recommend compressing it into a single file before uploading, or using the DataDrive PC version.\n\nDataDrive PC version download link: [https://glows.ai/datadrive](https://glows.ai/datadrive)",
+  "ja": "### DataDrive Web 版ではフォルダ全体を一度にアップロードできますか？\n\n現在、DataDrive Web 版は主に単一ファイルのアップロードに対応しています。フォルダ全体をアップロードする場合は、先に単一のファイルに圧縮してからアップロードするか、DataDrive PC 版をご利用ください。\n\nDataDrive PC 版のダウンロードリンク：[https://glows.ai/datadrive](https://glows.ai/datadrive)"
  },
  "26619338dd1601b1": {
   "zh": "### 在 DataDrive 網頁版上傳大檔失敗怎麼辦？\n\n建議改用 DataDrive PC 版。PC 版支援 Windows 與 macOS，適合上傳或下載大型檔案與資料夾。\n\n下載連結：[https://glows.ai/datadrive](https://glows.ai/datadrive)",
-  "en": "### What should I do if uploading a large file through the DataDrive web version fails?\n\nWe recommend using the DataDrive PC app instead. The PC app supports Windows and macOS and is suitable for uploading or downloading large files and folders.\n\nDownload link: [https://glows.ai/datadrive](https://glows.ai/datadrive)",
-  "ja": "### DataDrive の Web 版で大きなファイルのアップロードに失敗する場合はどうすればよいですか？\n\nDataDrive PC 版のご利用をおすすめします。PC 版は Windows と macOS に対応しており、大きなファイルやフォルダのアップロード・ダウンロードに適しています。\n\nダウンロードリンク：[https://glows.ai/datadrive](https://glows.ai/datadrive)"
+  "en": "### What should I do if uploading a large file fails in the DataDrive web version?\n\nWe recommend using the DataDrive PC version instead. The PC version supports Windows and macOS and is suitable for uploading or downloading large files and folders.\n\nDownload link: [https://glows.ai/datadrive](https://glows.ai/datadrive)",
+  "ja": "### DataDrive Web 版で大きなファイルのアップロードに失敗した場合はどうすればよいですか？\n\nDataDrive PC 版のご利用をおすすめします。PC 版は Windows と macOS に対応しており、大きなファイルやフォルダのアップロードまたはダウンロードに適しています。\n\nダウンロードリンク：[https://glows.ai/datadrive](https://glows.ai/datadrive)"
  },
  "0ec4710698057f86": {
   "zh": "### 可以透過指令方式傳輸資料到 DataDrive 嗎？\n\n可以。若您需要以 API 或指令方式操作，可參考 [Glows DataDrive 操作說明](https://hackmd.io/@HulblT-3TB2jIrg2ZPZpyA/glows-dd-api)。此方式較適合具備開發經驗的客戶；一般使用情境建議優先使用 DataDrive 網頁版或 PC 版。",
-  "en": "### Can I transfer data to DataDrive using commands?\n\nYes. If you need to operate via API or commands, refer to the [Glows DataDrive Operation Guide](https://hackmd.io/@HulblT-3TB2jIrg2ZPZpyA/glows-dd-api). This method is better suited to customers with development experience; for general use, we recommend the DataDrive web version or PC app.",
-  "ja": "### コマンドで DataDrive にデータを転送できますか？\n\nできます。API やコマンドで操作したい場合は、[Glows DataDrive 操作ガイド](https://hackmd.io/@HulblT-3TB2jIrg2ZPZpyA/glows-dd-api)をご参照ください。この方法は開発経験のある方向けです。一般的な用途では、DataDrive の Web 版または PC 版の利用をおすすめします。"
+  "en": "### Can I transfer data to DataDrive using commands?\n\nYes. If you need to use the API or commands, refer to the [Glows DataDrive Operation Guide](https://hackmd.io/@HulblT-3TB2jIrg2ZPZpyA/glows-dd-api). This method is more suitable for customers with development experience; for general use cases, we recommend using the DataDrive web version or PC version first.",
+  "ja": "### コマンドで DataDrive にデータを転送できますか？\n\nはい。API またはコマンドで操作する必要がある場合は、[Glows DataDrive 操作ガイド](https://hackmd.io/@HulblT-3TB2jIrg2ZPZpyA/glows-dd-api)をご参照ください。この方法は開発経験のあるお客様に適しています。一般的な利用では、DataDrive Web 版または PC 版を優先してご利用ください。"
  },
  "3bb73b9ca1516671": {
   "zh": "### 如何將本機模型與 Python 程式碼傳入 Glows.ai 實例？\n\n建議優先使用 DataDrive：\n\n1. 將本機檔案上傳至 DataDrive。\n2. 建立實例時掛載 DataDrive。\n3. 登入實例後在 `/datadrive` 目錄讀取檔案。\n\n若實例已啟動，也可以使用 `scp` 傳輸。以下為 Windows 本機傳輸至實例 `/home` 的範例：\n\n```bash\nscp -P 23675 -r C:\\Users\\Data root@tw-03.access.glows.ai:/home\n```\n\n每台實例的 SSH 連線地址與連接埠可能不同，請以實例頁面顯示資訊為準。",
-  "en": "### How do I transfer local models and Python code to a Glows.ai instance?\n\nWe recommend using DataDrive first:\n\n1. Upload local files to DataDrive.\n2. Mount DataDrive when creating the instance.\n3. After logging in to the instance, read the files from the `/datadrive` directory.\n\nIf the instance is already running, you can also transfer files with `scp`. The following example transfers files from a local Windows machine to `/home` on the instance:\n\n```bash\nscp -P 23675 -r C:\\Users\\Data root@tw-03.access.glows.ai:/home\n```\n\nThe SSH address and port may differ for each instance. Please refer to the information shown on the instance page.",
-  "ja": "### ローカルのモデルや Python コードを Glows.ai のインスタンスに転送するにはどうすればよいですか？\n\nまずは DataDrive の利用をおすすめします：\n\n1. ローカルのファイルを DataDrive にアップロードします。\n2. インスタンス作成時に DataDrive をマウントします。\n3. インスタンスにログインし、`/datadrive` ディレクトリからファイルを読み込みます。\n\nインスタンスが起動済みの場合は、`scp` で転送することもできます。以下は Windows のローカル環境からインスタンスの `/home` に転送する例です：\n\n```bash\nscp -P 23675 -r C:\\Users\\Data root@tw-03.access.glows.ai:/home\n```\n\nSSH の接続先アドレスとポートはインスタンスごとに異なる場合があります。インスタンスページに表示される情報をご確認ください。"
+  "en": "### How do I transfer local models and Python code to a Glows.ai instance?\n\nWe recommend using DataDrive first:\n\n1. Upload local files to DataDrive.\n2. Mount DataDrive when creating the instance.\n3. After logging in to the instance, access the files in the `/datadrive` directory.\n\nIf the instance is already running, you can also use `scp` to transfer files. The following is an example of transferring files from a local Windows computer to `/home` on the instance:\n\n```bash\nscp -P 23675 -r C:\\Users\\Data root@tw-03.access.glows.ai:/home\n```\n\nThe SSH connection address and port may differ for each instance. Please refer to the information displayed on the instance page.",
+  "ja": "### ローカルのモデルと Python コードを Glows.ai インスタンスに転送するにはどうすればよいですか？\n\nまず DataDrive の利用をおすすめします：\n\n1. ローカルファイルを DataDrive にアップロードします。\n2. インスタンスの作成時に DataDrive をマウントします。\n3. インスタンスにログイン後、`/datadrive` ディレクトリ内のファイルを読み取ります。\n\nインスタンスがすでに起動している場合は、`scp` を使用して転送することもできます。以下は、ローカルの Windows からインスタンスの `/home` に転送する例です：\n\n```bash\nscp -P 23675 -r C:\\Users\\Data root@tw-03.access.glows.ai:/home\n```\n\nSSH 接続アドレスとポートはインスタンスごとに異なる場合があります。インスタンスページに表示される情報をご確認ください。"
  },
  "bc357b452ccee4fd": {
   "zh": "### 不同區域的 DataDrive 可以直接同步嗎？\n\n目前不支援跨區 DataDrive 直接同步。若需將資料從 TW-01 移轉至 TW-02，請先下載到本機，再上傳至目標區域的 DataDrive。",
-  "en": "### Can DataDrives in different regions be synced directly?\n\nDirect cross-region DataDrive syncing is not currently supported. To move data from TW-01 to TW-02, download it to your local machine first, then upload it to the DataDrive in the target region.",
-  "ja": "### 異なるリージョンの DataDrive を直接同期できますか？\n\nリージョン間での DataDrive の直接同期は、現在サポートしていません。TW-01 から TW-02 にデータを移す場合は、一度ローカルにダウンロードしてから、移行先リージョンの DataDrive にアップロードしてください。"
+  "en": "### Can DataDrive in different regions be synchronized directly?\n\nCross-region direct synchronization of DataDrive is not currently supported. To migrate data from TW-01 to TW-02, first download it to your local computer, then upload it to DataDrive in the target region.",
+  "ja": "### 異なるリージョンの DataDrive を直接同期できますか？\n\n現在、リージョン間で DataDrive を直接同期することはできません。TW-01 から TW-02 にデータを移行する場合は、まずローカルコンピューターにダウンロードしてから、対象リージョンの DataDrive にアップロードしてください。"
  },
  "a7f73d134c43008c": {
   "zh": "### 寫入 DataDrive 時出現 `Disk quota exceeded` 是什麼原因？\n\n此錯誤通常表示儲存空間不足，常見原因包括：\n\n- DataDrive 容量已使用完畢，需清理不需要的檔案，或在 Storage 頁面擴充容量。\n- Storage 方案已到期，需續費後才能繼續使用。",
-  "en": "### What causes `Disk quota exceeded` when writing to DataDrive?\n\nThis error usually means there is not enough storage space. Common causes include:\n\n- DataDrive capacity is used up. Clean up unneeded files, or expand capacity on the Storage page.\n- The Storage plan has expired and must be renewed before you can continue using it.",
-  "ja": "### DataDrive への書き込み時に `Disk quota exceeded` と表示されるのはなぜですか？\n\nこのエラーは通常、ストレージ容量の不足を示しています。主な原因は次のとおりです：\n\n- DataDrive の容量を使い切っている。不要なファイルを削除するか、Storage ページで容量を拡張してください。\n- Storage プランの期限が切れている。更新後に引き続きご利用いただけます。"
+  "en": "### What causes the `Disk quota exceeded` error when writing to DataDrive?\n\nThis error usually indicates insufficient storage space. Common causes include:\n\n- The DataDrive capacity has been fully used. Delete unnecessary files or expand the capacity on the Storage page.\n- The Storage plan has expired. Renew it before you can continue using it.",
+  "ja": "### DataDrive への書き込み時に `Disk quota exceeded` と表示されるのはなぜですか？\n\nこのエラーは通常、ストレージ容量が不足していることを示しています。一般的な原因は以下のとおりです：\n\n- DataDrive の容量を使い切っています。不要なファイルを削除するか、Storage ページで容量を拡張してください。\n- Storage プランの有効期限が切れています。継続して利用するには更新が必要です。"
  },
- "8160af7d056a79d3": {
-  "zh": "### DataDrive 的檔案都刪光了，為什麼還有容量（例如 186 bytes），Storage 配額降不下來？\n\n通常是還有隱藏檔案佔著空間。例如在 Linux 裡刪除檔案時，檔案可能會先被移到隱藏的回收桶資料夾（像 `/datadrive/.Trash-0`），一般的 `ls` 看不到。\n\n1. 開一台掛載這個 DataDrive 的實例（最便宜的 CPU 機器就可以），執行 `ls -alh /datadrive` 查看隱藏檔案。\n2. 確認是不需要的檔案後再刪除，例如 `rm -rf /datadrive/.Trash-0`。\n3. 回到 Storage Space 重新調整配額。",
-  "en": "### I deleted all files on DataDrive. Why is some capacity still used (e.g., 186 bytes), and why can't I lower the Storage quota?\n\nUsually hidden files are still taking up space. For example, when deleting files in Linux, they may first be moved to a hidden trash folder (such as `/datadrive/.Trash-0`), which a regular `ls` does not show.\n\n1. Start an instance with this DataDrive mounted (the cheapest CPU machine is fine) and run `ls -alh /datadrive` to view hidden files\n2. After confirming the files are no longer needed, delete them, for example `rm -rf /datadrive/.Trash-0`\n3. Go back to Storage Space and adjust the quota again",
-  "ja": "### DataDrive のファイルをすべて削除したのに容量が残っており（例：186 bytes）、Storage のクォータを下げられないのはなぜですか？\n\n通常、隠しファイルが容量を占めています。例えば Linux でファイルを削除すると、ファイルが隠しのゴミ箱フォルダ（`/datadrive/.Trash-0` など）に移動されることがあり、通常の `ls` では表示されません。\n\n1. この DataDrive をマウントしたインスタンス（最も安い CPU マシンで構いません）を起動し、`ls -alh /datadrive` で隠しファイルを確認します。\n2. 不要なファイルであることを確認してから削除します（例：`rm -rf /datadrive/.Trash-0`）。\n3. Storage Space に戻り、クォータを再調整します。"
+ "e203975dbc351f10": {
+  "zh": "### DataDrive 的檔案都刪光了，為什麼還有容量（例如 186 bytes），Storage 配額降不下來？\n\n通常是還有隱藏檔案佔著空間。例如在 Linux 裡刪除檔案時，檔案可能會先被移到隱藏的回收桶資料夾（像 `/datadrive/.Trash-0`），一般的 `ls` 看不到。\n\n1. 開一台掛載這個 DataDrive 的實例（最便宜的 CPU 機器就可以），執行 `ls -alh /datadrive` 查看隱藏檔案\n2. 確認是不需要的檔案後再刪除，例如 `rm -rf /datadrive/.Trash-0`\n3. 回到 Storage Space 重新調整配額",
+  "en": "### All files on my DataDrive have been deleted. Why is there still usage (e.g., 186 bytes), and why can't I reduce the Storage quota?\n\nUsually, hidden files are still taking up space. For example, when files are deleted in Linux, they may first be moved to a hidden Trash folder (such as `/datadrive/.Trash-0`), which is not visible with a normal `ls` command.\n\n1. Start an instance with this DataDrive mounted (the cheapest CPU machine is sufficient), and run `ls -alh /datadrive` to view hidden files\n2. After confirming that the files are no longer needed, delete them, for example, `rm -rf /datadrive/.Trash-0`\n3. Return to Storage Space and adjust the quota again",
+  "ja": "### DataDrive のファイルをすべて削除したのに、なぜ容量（例：186 bytes）が残り、Storage の割り当てを減らせないのですか？\n\n通常は、隠しファイルがまだ容量を使用しています。たとえば Linux でファイルを削除すると、最初に隠しゴミ箱フォルダ（`/datadrive/.Trash-0` など）へ移動される場合があり、通常の `ls` では表示されません。\n\n1. この DataDrive をマウントしたインスタンスを起動します（最も安価な CPU マシンで問題ありません）。`ls -alh /datadrive` を実行して隠しファイルを確認します\n2. 不要なファイルであることを確認してから、たとえば `rm -rf /datadrive/.Trash-0` で削除します\n3. Storage Space に戻り、割り当てを再調整します"
  },
  "02d205a955bbec81": {
   "zh": "### DataDrive 已清空，為什麼 Storage 頁面仍顯示有容量被使用？\n\n透過 DataDrive 介面刪除資料後，Storage 頁面通常需要 5-10 分鐘同步狀態。若需確認實際使用量，可建立同區域實例並掛載 DataDrive，然後執行：\n\n```bash\n# 查看總儲存使用量\ndf -h\n\n# 查看 /datadrive 下各檔案與資料夾\nls -alh /datadrive\n```\n\nUbuntu 檔案系統可能會將部分刪除的檔案暫存至 `/datadrive/.Trash-0`。若確認不再需要，可執行以下指令永久刪除：\n\n```bash\n# 此操作無法復原，請確認路徑後再執行\nrm -rf /datadrive/.Trash-0\n```",
-  "en": "### DataDrive is empty, so why does the Storage page still show used capacity?\n\nAfter deleting data through the DataDrive interface, the Storage page usually takes 5-10 minutes to sync. To confirm the actual usage, create an instance in the same region with DataDrive mounted, then run:\n\n```bash\n# Check total storage usage\ndf -h\n\n# List files and folders under /datadrive\nls -alh /datadrive\n```\n\nThe Ubuntu file system may temporarily move some deleted files to `/datadrive/.Trash-0`. If you are sure they are no longer needed, run the following command to permanently delete them:\n\n```bash\n# This operation cannot be undone. Double-check the path before running it.\nrm -rf /datadrive/.Trash-0\n```",
-  "ja": "### DataDrive を空にしたのに、Storage ページで使用容量が表示されるのはなぜですか？\n\nDataDrive の画面でデータを削除した後、Storage ページの状態が同期されるまで通常 5〜10 分かかります。実際の使用量を確認したい場合は、同じリージョンで DataDrive をマウントしたインスタンスを作成し、次のコマンドを実行してください：\n\n```bash\n# ストレージ全体の使用量を確認\ndf -h\n\n# /datadrive 配下のファイルとフォルダを確認\nls -alh /datadrive\n```\n\nUbuntu のファイルシステムでは、削除したファイルの一部が `/datadrive/.Trash-0` に一時的に保存されることがあります。不要であることを確認できたら、次のコマンドで完全に削除できます：\n\n```bash\n# この操作は元に戻せません。パスを確認してから実行してください\nrm -rf /datadrive/.Trash-0\n```"
+  "en": "### Why does the Storage page still show used capacity after my DataDrive has been cleared?\n\nAfter deleting data through the DataDrive interface, the Storage page usually takes 5-10 minutes to synchronize its status. To check actual usage, create an instance in the same region and mount the DataDrive, then run:\n\n```bash\n# 查看總儲存使用量\ndf -h\n\n# 查看 /datadrive 下各檔案與資料夾\nls -alh /datadrive\n```\n\nThe Ubuntu file system may temporarily store some deleted files in `/datadrive/.Trash-0`. If you confirm they are no longer needed, run the following command to permanently delete them:\n\n```bash\n# 此操作無法復原，請確認路徑後再執行\nrm -rf /datadrive/.Trash-0\n```",
+  "ja": "### DataDrive を空にしたのに、なぜ Storage ページには使用中の容量が表示されるのですか？\n\nDataDrive の画面からデータを削除した後、Storage ページの状態が同期されるまで通常 5-10 分かかります。実際の使用量を確認するには、同じリージョンにインスタンスを作成して DataDrive をマウントし、次を実行してください：\n\n```bash\n# 查看總儲存使用量\ndf -h\n\n# 查看 /datadrive 下各檔案與資料夾\nls -alh /datadrive\n```\n\nUbuntu のファイルシステムでは、削除された一部のファイルが `/datadrive/.Trash-0` に一時保存される場合があります。不要であることを確認した場合は、次のコマンドを実行して完全に削除できます：\n\n```bash\n# 此操作無法復原，請確認路徑後再執行\nrm -rf /datadrive/.Trash-0\n```"
  },
  "33901278e5c16f82": {
   "zh": "## Snapshot",
@@ -186,33 +176,33 @@
  },
  "7620521e3818d841": {
   "zh": "### Glows.ai 的快照功能會保留已安裝程式與資料嗎？\n\n會。Snapshot 會保存建立快照當下實例內的檔案、設定、已安裝軟體與組態內容，但不包含 DataDrive 內的資料。",
-  "en": "### Does the Glows.ai snapshot feature keep installed programs and data?\n\nYes. A Snapshot saves the files, settings, installed software, and configuration inside the instance at the time the snapshot is taken, but it does not include data on DataDrive.",
-  "ja": "### Glows.ai の Snapshot 機能は、インストール済みのプログラムやデータを保持しますか？\n\n保持します。Snapshot には、作成時点のインスタンス内のファイル、設定、インストール済みソフトウェア、構成内容が保存されます。ただし、DataDrive 内のデータは含まれません。"
+  "en": "### Does the Glows.ai Snapshot feature retain installed software and data?\n\nYes. A Snapshot saves the files, settings, installed software, and configuration content in the instance at the time the Snapshot is created, but it does not include data in the DataDrive.",
+  "ja": "### Glows.ai の Snapshot 機能では、インストール済みのソフトウェアとデータは保持されますか？\n\nはい。Snapshot には、Snapshot 作成時点のインスタンス内のファイル、設定、インストール済みソフトウェア、および構成内容が保存されますが、DataDrive 内のデータは含まれません。"
  },
  "04d4bb52cc2f5e43": {
   "zh": "### 如何更有效率地使用 Snapshot？\n\nSnapshot 會保存實例硬碟上的變更。建議將環境、套件與系統設定保留在實例硬碟，將資料集、模型權重與程式碼放在 DataDrive。這樣可以降低 Snapshot 大小，並提升後續從快照建立新實例的速度。\n\n跨區使用 Snapshot 時，建立新實例的速度會受 Snapshot 大小與網路傳輸狀況影響，因此建議保持 Snapshot 精簡。",
-  "en": "### How can I use Snapshots more efficiently?\n\nA Snapshot saves changes on the instance disk. We recommend keeping environments, packages, and system settings on the instance disk, and placing datasets, model weights, and code on DataDrive. This reduces Snapshot size and speeds up creating new instances from the snapshot later.\n\nWhen using a Snapshot across regions, the speed of creating a new instance depends on the Snapshot size and network transfer conditions, so we recommend keeping Snapshots lean.",
-  "ja": "### Snapshot をより効率的に使うにはどうすればよいですか？\n\nSnapshot はインスタンスのディスク上の変更を保存します。環境、パッケージ、システム設定はインスタンスのディスクに置き、データセット、モデルの重み、コードは DataDrive に置くことをおすすめします。これにより Snapshot のサイズを抑え、Snapshot から新しいインスタンスを作成する速度を上げられます。\n\nリージョンをまたいで Snapshot を使う場合、新しいインスタンスの作成速度は Snapshot のサイズとネットワークの転送状況に左右されるため、Snapshot はできるだけ小さく保つことをおすすめします。"
+  "en": "### How can I use Snapshots more efficiently?\n\nSnapshots save changes on the instance disk. We recommend keeping environments, packages, and system settings on the instance disk, while storing datasets, model weights, and code on the DataDrive. This reduces Snapshot size and speeds up the creation of new instances from Snapshots.\n\nWhen using a Snapshot across regions, the speed of creating a new instance is affected by the Snapshot size and network transfer conditions. Therefore, we recommend keeping Snapshots compact.",
+  "ja": "### Snapshot をより効率的に使用するにはどうすればよいですか？\n\nSnapshot には、インスタンスディスク上の変更が保存されます。環境、パッケージ、システム設定はインスタンスディスクに保持し、データセット、モデルの重み、コードは DataDrive に保存することをおすすめします。これにより Snapshot のサイズを削減し、Snapshot から新しいインスタンスを作成する速度を向上できます。\n\nリージョンをまたいで Snapshot を使用する場合、新しいインスタンスの作成速度は Snapshot のサイズとネットワーク転送状況の影響を受けます。そのため、Snapshot はコンパクトに保つことをおすすめします。"
  },
  "254b0055e8ccb403": {
   "zh": "### Snapshot 可以匯出嗎？\n\n不支援。Snapshot 為 Glows.ai 平台內部使用的快照格式，目前不支援直接匯出。",
-  "en": "### Can Snapshots be exported?\n\nNo. Snapshots use a snapshot format internal to the Glows.ai platform and cannot currently be exported directly.",
-  "ja": "### Snapshot はエクスポートできますか？\n\nできません。Snapshot は Glows.ai プラットフォーム内部で使用する形式のため、現在は直接エクスポートできません。"
+  "en": "### Can Snapshots be exported?\n\nNo. Snapshots use an internal snapshot format for the Glows.ai platform and cannot currently be exported directly.",
+  "ja": "### Snapshot はエクスポートできますか？\n\nいいえ。Snapshot は Glows.ai プラットフォーム内部で使用するスナップショット形式であり、現在は直接エクスポートできません。"
  },
- "636f1699c5a67bc2": {
-  "zh": "### 用快照開機後，之前設的 Port Forwarding 還在嗎？網址會變嗎？\n\n不在，網址也會變。\n\nPort Forwarding 是平台分配的對外通道（從外部連進這台機器的通道），設定在平台上，而不是在機器裡，所以每次用快照開機都要重新點擊 `New Port Forwarding` 設定。至於機器裡面的服務本身（是否運行、監聽哪個 port），這些都存在硬碟裡，快照會保存。",
-  "en": "### After booting from a snapshot, are my previous Port Forwarding settings still there? Will the URL change?\n\nNo, and the URL will change as well.\n\nPort Forwarding is a public channel assigned by the platform (a channel from the outside into the machine). It is configured on the platform, not inside the machine, so you need to click `New Port Forwarding` again every time you boot from a snapshot. The services inside the machine (whether they are running and which port they listen on) are stored on the disk and are saved by the snapshot.",
-  "ja": "### Snapshot から起動した後、以前設定した Port Forwarding は残っていますか？URL は変わりますか？\n\n残っておらず、URL も変わります。\n\nPort Forwarding はプラットフォームが割り当てる外部公開用の通路（外部からマシンへ接続するための通路）で、マシン内ではなくプラットフォーム側で設定されています。そのため、Snapshot から起動するたびに `New Port Forwarding` で設定し直す必要があります。一方、マシン内のサービス自体（起動しているか、どのポートで待ち受けているか）はディスクに保存されているため、Snapshot に保持されます。"
+ "07e9a06aff92b1da": {
+  "zh": "### 用快照開機後，之前設的 Port Forwarding 還在嗎？網址會變嗎？\n\n不在，網址也會變。\n\nPort Forwarding 是平台分配的對外通道（是從外面連進這台機器的通道），在平台上的設置，不在機器裡。所以每次用快照開機都要重新 New Port Forwarding。而機器裡面的服務本身（是否運行,監聽哪個port）。這些存在硬碟裡，快照會保存。",
+  "en": "### After starting from a Snapshot, will my previous Port Forwarding settings remain? Will the URL change?\n\nNo, and the URL will also change.\n\nPort Forwarding is an externally accessible channel allocated by the platform (a channel for connecting to this machine from outside). Its settings are on the platform, not on the machine. Therefore, you need to create a new `New Port Forwarding` every time you start from a Snapshot. The services inside the machine itself (whether they are running and which port they listen on) are stored on the disk and are saved by the Snapshot.",
+  "ja": "### Snapshot から起動した後、以前に設定した Port Forwarding は残りますか？URL は変わりますか？\n\n残りません。また、URL も変わります。\n\nPort Forwarding は、プラットフォームが割り当てる外部公開用の接続経路（外部からこのマシンへ接続するための経路）です。設定はマシン内ではなくプラットフォーム上にあります。そのため、Snapshot から起動するたびに `New Port Forwarding` を新たに作成する必要があります。一方、マシン内のサービス自体（実行中かどうか、どのポートをリッスンしているか）はディスクに保存されており、Snapshot によって保持されます。"
  },
- "6b8b76fe2b9ff5be": {
-  "zh": "### 之前存的 Snapshot 有 VNC，再次開啟後就沒有 VNC 了？（用 Snapshot 建立實例後看不到 VNC port 連結）\n\n可以先確認 VNC 服務有沒有在跑，再看平台上有沒有開對應的 port。\n\n1. 登入 SSH 後，確認 VNC 服務有沒有正常啟動：執行 `ss -napt | grep 5901` 或 `ps aux | grep vnc`，查看連接埠監聽與程序執行狀況。\n2. 如果 VNC 服務正常，可以到平台上點擊 `New Port Forwarding`，設定 VNC 服務對應的 port（即 VNC 服務在機器裡監聽的 port，常見為 5901）。\n3. 如果 VNC 沒有在跑，先把 VNC 服務啟動；映像沒有預裝 VNC 的話（例如 Ubuntu 映像），需要先自行安裝。",
-  "en": "### My saved snapshot had VNC, but VNC is gone after starting it again. (I can't see the VNC port link after creating an instance from the snapshot)\n\nFirst check whether the VNC service is running, then check whether the corresponding port is opened on the platform.\n\n1. After logging in via SSH, check whether the VNC service started properly. Run `ss -napt | grep 5901` or `ps aux | grep vnc` to check port listening and processes.\n2. If the VNC service is working, click `New Port Forwarding` on the platform and set the port for the VNC service (the port VNC listens on inside the machine, commonly 5901).\n3. If VNC is not running, start the VNC service first. If the image does not come with VNC pre-installed (e.g., the Ubuntu image), you need to install it yourself.",
-  "ja": "### 以前保存した Snapshot には VNC があったのに、再度起動すると VNC がありません。（Snapshot からインスタンスを作成すると VNC のポートリンクが表示されない）\n\nまず VNC サービスが動作しているかを確認し、次にプラットフォームで対応するポートが開いているかを確認してください。\n\n1. SSH でログインした後、VNC サービスが正常に起動しているか確認します。`ss -napt | grep 5901` または `ps aux | grep vnc` を実行し、ポートの待ち受け状況とプロセスの状態を確認してください。\n2. VNC サービスが正常であれば、プラットフォームで `New Port Forwarding` をクリックし、VNC サービスに対応するポート（マシン内で VNC が待ち受けているポート。一般的には 5901）を設定します。\n3. VNC が動作していない場合は、まず VNC サービスを起動してください。イメージに VNC がプリインストールされていない場合（Ubuntu イメージなど）は、先にご自身でインストールする必要があります。"
+ "bddf6d6316fb859b": {
+  "zh": "### 之前存的snapshot有vnc的，再次開啟就沒有vnc了？（snapshot 創建實例後看不到 vnc port 鏈接）\n\n可以先確認 VNC 服務有沒有在跑，再看平台上有沒有開對應的 port。\n\n1. 登錄 SSH後看下 VNC 服務有沒有正常啟動，執行 `ss -napt | grep 5901` 或者 `ps aux | grep vnc` 看端口監聽情況，進程情況\n2. 如果 VNC 服務正常，可以到平台上點擊 New Port Forwarding 設置 VNC 服務對應 Port（VNC 服務在機器裡監聽的那個 port，例如vnc常見的為5901。）\n3. 如果 VNC 沒有在跑，先把 VNC 服務啟動；映像沒有預裝 VNC 的話（例如 Ubuntu 映像），需要先自行安裝。",
+  "en": "### My previously saved Snapshot had VNC, but VNC is gone after starting it again. Why can't I see the VNC port link after creating an instance from a Snapshot?\n\nFirst, check whether the VNC service is running, then check whether the corresponding port has been opened on the platform.\n\n1. After logging in through SSH, check whether the VNC service has started normally. Run `ss -napt | grep 5901` or `ps aux | grep vnc` to check port listening and process status\n2. If the VNC service is running normally, click New Port Forwarding on the platform and set the port corresponding to the VNC service (the port that the VNC service listens on within the machine; for example, VNC commonly uses 5901.)\n3. If VNC is not running, start the VNC service first. If the Image does not include VNC preinstalled (for example, an Ubuntu Image), you need to install it yourself first.",
+  "ja": "### 以前保存した Snapshot には VNC がありましたが、再度起動すると VNC がなくなりました。Snapshot からインスタンスを作成した後、VNC ポートのリンクが表示されないのはなぜですか？\n\nまず VNC サービスが実行されているかを確認し、次にプラットフォーム上で対応するポートが開放されているかを確認してください。\n\n1. SSH でログイン後、VNC サービスが正常に起動しているかを確認します。`ss -napt | grep 5901` または `ps aux | grep vnc` を実行して、ポートのリッスン状況とプロセスの状況を確認します\n2. VNC サービスが正常な場合は、プラットフォームで New Port Forwarding をクリックし、VNC サービスに対応するポートを設定します（マシン内で VNC サービスがリッスンしているポートです。たとえば VNC では一般的に 5901 が使用されます。）\n3. VNC が実行されていない場合は、先に VNC サービスを起動してください。Image に VNC がプリインストールされていない場合（Ubuntu Image など）は、先にご自身でインストールする必要があります。"
  },
- "08ad35cfa76773cf": {
-  "zh": "### 用快照開機後，服務沒有自動啟動？要怎麼設定開機自動啟動？\n\n要依實例類型設定：\n\n- **Container**：可以把服務的啟動指令加進 `/usr/bin/glows_init.sh`。\n- **VM**：用 systemd 設定開機自動啟動，可以參考教學文件（以開機自動啟動 Docker 容器為例）：[如何在 Glows.ai 上設定 Ubuntu 開機自動重啟 Docker 容器](https://glows.ai/zh-TW/article/ubuntu_docker_restart_boot)",
-  "en": "### After booting from a snapshot, my service didn't start automatically. How do I set it to start on boot?\n\nIt depends on the instance type:\n\n- **Container**: Add the service startup command to `/usr/bin/glows_init.sh`\n- **VM**: Use systemd to start the service on boot. See the tutorial (using auto-starting a Docker container as an example): [How to Automatically Restart a Docker Container on Boot on Glows.ai](https://glows.ai/article/ubuntu_docker_restart_boot)",
-  "ja": "### Snapshot から起動した後、サービスが自動で起動しません。起動時に自動で立ち上げるにはどうすればよいですか？\n\nインスタンスの種類に応じて設定します：\n\n- **Container**：サービスの起動コマンドを `/usr/bin/glows_init.sh` に追加します。\n- **VM**：systemd で起動時の自動起動を設定します。チュートリアル（Docker コンテナの自動起動を例にしたもの）をご参照ください：[Glows.ai で Ubuntu 起動時に Docker コンテナを自動再起動する方法](https://glows.ai/ja/article/ubuntu_docker_restart_boot)"
+ "9d5773941341b6b7": {
+  "zh": "### 用快照開機後，服務沒有自動啟動？要怎麼設定開機自動啟動？\n\n要依實例類型設定：\n\n- **Container（容器）**：可以把服務的啟動指令加進 `/usr/bin/glows_init.sh`\n- **VM（虛擬機）**：用 systemd 設定開機自動啟動，可以參考教學文檔（以自啟Docker 容器為例）：[How to Automatically Restart a Docker Container on Boot on Glows.ai](https://glows.ai/zh-TW/article/ubuntu_docker_restart_boot)",
+  "en": "### After booting from a Snapshot, my service does not start automatically. How do I configure it to start automatically on boot?\n\nSettings depend on the instance type:\n\n- **Container**: Add the service start command to `/usr/bin/glows_init.sh`\n- **VM**: Configure automatic startup on boot with systemd. For instructions (using automatic startup of a Docker container as an example), see: [How to Automatically Restart a Docker Container on Boot on Glows.ai](https://glows.ai/zh-TW/article/ubuntu_docker_restart_boot)",
+  "ja": "### Snapshot から起動した後、サービスが自動起動しません。起動時に自動起動するにはどう設定すればよいですか？\n\nインスタンスの種類に応じて設定してください：\n\n- **Container**：サービスの起動コマンドを `/usr/bin/glows_init.sh` に追加できます。\n- **VM**：systemd を使用して起動時の自動起動を設定します。手順については、以下のチュートリアル（Docker コンテナの自動起動を例としています）をご参照ください：[How to Automatically Restart a Docker Container on Boot on Glows.ai](https://glows.ai/zh-TW/article/ubuntu_docker_restart_boot)"
  },
  "7bf22ac01cd3b4d9": {
   "zh": "## Storage 方案",
@@ -221,23 +211,23 @@
  },
  "1161171aa820cd2c": {
   "zh": "### DataDrive 與 Snapshot 會在儲存方案到期後自動刪除嗎？\n\n不會立即自動刪除。DataDrive 與 Snapshot 採儲存方案管理；方案到期後，資料會保留一段可恢復狀態，但需續費後才能繼續正常使用。為避免影響任務，建議在方案到期前完成續費。",
-  "en": "### Are DataDrive and Snapshots automatically deleted after the storage plan expires?\n\nThey are not deleted immediately. DataDrive and Snapshots are managed under storage plans. After a plan expires, the data is kept in a recoverable state for a period of time, but you must renew before you can continue using it normally. To avoid affecting your tasks, we recommend renewing before the plan expires.",
-  "ja": "### ストレージプランの期限が切れると、DataDrive と Snapshot は自動的に削除されますか？\n\nすぐには削除されません。DataDrive と Snapshot はストレージプランで管理されています。プランの期限が切れた後も、データは一定期間復元可能な状態で保持されますが、引き続き通常どおり利用するには更新が必要です。タスクへの影響を避けるため、期限が切れる前に更新することをおすすめします。"
+  "en": "### Are DataDrive and Snapshot automatically deleted after a Storage plan expires?\n\nThey are not deleted immediately. DataDrive and Snapshot are managed through Storage plans; after a plan expires, data is retained in a recoverable state for a period of time, but you must renew the plan before they can continue to be used normally. To avoid affecting your tasks, we recommend renewing before the plan expires.",
+  "ja": "### DataDrive と Snapshot は、Storage プランの有効期限が切れた後に自動的に削除されますか？\n\nすぐには自動削除されません。DataDrive と Snapshot は Storage プランで管理されます。プランの有効期限が切れた後も、データは一定期間復元可能な状態で保持されますが、通常どおり利用を継続するには更新が必要です。タスクへの影響を避けるため、プランの有効期限前に更新することをおすすめします。"
  },
- "cfaf2d9e0300bdf3": {
-  "zh": "### Storage 續費時如何降級方案？\n\n若希望從較高容量方案降級至較低容量方案，需先確保目前實際使用量低於目標方案容量。\n\n例如原方案為 300GB，若要續費為 200GB，需先將實際使用量清理至 200GB 以下。可刪除 DataDrive、Snapshot 或 Images 中不再需要的檔案。\n\n![ ](../../../../../docs/docs-images/p29/04.png)\n\n清理後確認使用量已低於目標方案容量。\n\n![ ](../../../../../docs/docs-images/p29/05.png)\n\n按一下 `Modify`，將已分配總額度調整至小於或等於目標方案容量，然後按一下 `Update`。\n\n![ ](../../../../../docs/docs-images/p29/06.png)\n\n完成後按一下 `Upgrade`，即可選擇較低容量方案。\n\n![ ](../../../../../docs/docs-images/p29/07.png)",
-  "en": "### How do I downgrade my plan when renewing Storage?\n\nTo downgrade from a higher-capacity plan to a lower-capacity plan, you must first make sure your current actual usage is below the capacity of the target plan.\n\nFor example, if your current plan is 300GB and you want to renew at 200GB, you must first reduce your actual usage to below 200GB. You can delete files you no longer need from DataDrive, Snapshot, or Images.\n\n![ ](../docs-images/p29/04.png)\n\nAfter cleaning up, confirm that usage is below the target plan capacity.\n\n![ ](../docs-images/p29/05.png)\n\nClick `Modify`, adjust the total allocated quota to be less than or equal to the target plan capacity, then click `Update`.\n\n![ ](../docs-images/p29/06.png)\n\nWhen finished, click `Upgrade` to select the lower-capacity plan.\n\n![ ](../docs-images/p29/07.png)",
-  "ja": "### Storage の更新時にプランをダウングレードするにはどうすればよいですか？\n\n容量の大きいプランから小さいプランにダウングレードするには、まず現在の実際の使用量がダウングレード先のプラン容量を下回っている必要があります。\n\n例えば、現在のプランが 300GB で 200GB に更新したい場合は、まず実際の使用量を 200GB 未満まで減らす必要があります。DataDrive、Snapshot、Images から不要なファイルを削除してください。\n\n![ ](../../../../../docs/docs-images/p29/04.png)\n\n削除後、使用量がダウングレード先のプラン容量を下回っていることを確認します。\n\n![ ](../../../../../docs/docs-images/p29/05.png)\n\n`Modify` をクリックし、割り当て済みの合計容量をダウングレード先のプラン容量以下に調整してから、`Update` をクリックします。\n\n![ ](../../../../../docs/docs-images/p29/06.png)\n\n完了したら `Upgrade` をクリックすると、容量の小さいプランを選択できます。\n\n![ ](../../../../../docs/docs-images/p29/07.png)"
+ "563e560e4d892119": {
+  "zh": "### Storage 續費時如何降級方案？\n\n若希望從較高容量方案降級至較低容量方案，需先確保目前實際使用量低於目標方案容量。\n\n例如原方案為 300GB，若要續費為 200GB，需先將實際使用量清理至 200GB 以下。可刪除 DataDrive、Snapshot 或 Images 中不再需要的檔案。\n\n清理後確認使用量已低於目標方案容量。\n\n按一下 `Modify`，將已分配總額度調整至小於或等於目標方案容量，然後按一下 `Update`。\n\n完成後按一下 `Upgrade`，即可選擇較低容量方案。",
+  "en": "### How do I downgrade my Storage plan when renewing it?\n\nIf you want to downgrade from a higher-capacity plan to a lower-capacity plan, first ensure that your current actual usage is below the capacity of the target plan.\n\nFor example, if your current plan is 300GB and you want to renew with a 200GB plan, you must first reduce your actual usage to below 200GB. You can delete files you no longer need from DataDrive, Snapshot, or Images.\n\nAfter cleanup, confirm that your usage is below the capacity of the target plan.\n\nClick `Modify`, adjust the total allocated quota to be less than or equal to the capacity of the target plan, then click `Update`.\n\nAfter completing this, click `Upgrade` to select a lower-capacity plan.",
+  "ja": "### Storage プランの更新時に、プランをダウングレードするにはどうすればよいですか？\n\nより大容量のプランからより小容量のプランへダウングレードする場合は、まず現在の実際の使用量が対象プランの容量を下回っていることを確認してください。\n\n例えば、現在のプランが 300GB で 200GB のプランに更新する場合は、実際の使用量を 200GB 未満まで減らす必要があります。DataDrive、Snapshot、または Image 内の不要なファイルを削除できます。\n\n削除後、使用量が対象プランの容量を下回っていることを確認してください。\n\n`Modify` をクリックし、割り当て済みの合計クォータを対象プランの容量以下に調整してから、`Update` をクリックしてください。\n\n完了後、`Upgrade` をクリックすると、より小容量のプランを選択できます。"
  },
- "18975e454e399be7": {
-  "zh": "### 如果更新 Storage Space 方案大小，正在運行中的實例需要重新掛載 DataDrive 才能套用新的大小嗎？\n\n無需重新掛載，資料是即時同步的，可以隨時擴容。",
-  "en": "### If I change the Storage Space plan size, do running instances need to remount DataDrive to apply the new size?\n\nNo remount is needed. Data is synced in real time, and you can expand capacity at any time.",
-  "ja": "### Storage Space のプランサイズを変更した場合、稼働中のインスタンスで新しいサイズを反映するには DataDrive を再マウントする必要がありますか？\n\n再マウントは不要です。データはリアルタイムで同期されており、いつでも容量を拡張できます。"
+ "5d4af0371a42ae31": {
+  "zh": "### 如果更新 Storage Space 方案大小，正在運行中的實例需要重新 mount DataDrive 才能套用新的大小嗎?\n\n無需重新掛載，數據是實時同步的，可以隨時擴容。",
+  "en": "### If I update the Storage Space plan size, do running instances need to remount DataDrive for the new size to take effect?\n\nNo remounting is required. Data is synchronized in real time, and you can expand capacity at any time.",
+  "ja": "### Storage Space プランのサイズを更新した場合、実行中のインスタンスで新しいサイズを適用するために DataDrive を再マウントする必要がありますか？\n\n再マウントは不要です。データはリアルタイムで同期されており、いつでも容量を拡張できます。"
  },
  "c4983ae4e00ae1f5": {
   "zh": "### 儲存空間如何計價？\n\n儲存空間採方案或用量方式計費，具體價格請以平台 Storage 頁面顯示為準。大量採購或企業需求可[聯絡我們](#聯繫我們)洽談。",
-  "en": "### How is storage space priced?\n\nStorage space is billed by plan or by usage. Please refer to the platform's Storage page for specific prices. For bulk purchases or enterprise needs, please [contact us](#contact-us).",
-  "ja": "### ストレージの料金はどのように計算されますか？\n\nストレージはプランまたは使用量に応じて課金されます。具体的な料金は、プラットフォームの Storage ページの表示をご確認ください。大量購入や企業向けのご要望については、[お問い合わせ](#お問い合わせ)ください。"
+  "en": "### How is storage billed?\n\nStorage is billed by plan or usage. For specific pricing, refer to the information displayed on the platform's Storage page. For bulk purchases or enterprise requirements, please [Contact Us](#聯繫我們) to discuss your needs.",
+  "ja": "### ストレージはどのように課金されますか？\n\nストレージはプランまたは使用量に応じて課金されます。具体的な料金は、プラットフォームの Storage ページに表示される内容をご確認ください。大量購入または企業向けのご要望については、[お問い合わせ](#聯繫我們)ください。"
  },
  "ec764f13bd2f5695": {
   "zh": "## 自訂映像檔",
@@ -246,18 +236,18 @@
  },
  "f018a6d4f4d4fed5": {
   "zh": "### 如何上傳自訂 Docker 映像檔？\n\n請參考官方教學：[上傳自訂 Docker 映像檔](/docs/upload-custom-docker-image)",
-  "en": "### How do I upload a custom Docker image?\n\nPlease refer to the official tutorial: [Upload Custom Docker Image](/docs/upload-custom-docker-image)",
-  "ja": "### カスタム Docker イメージをアップロードするにはどうすればよいですか？\n\n公式チュートリアルをご参照ください：[カスタム Docker イメージのアップロード](/docs/upload-custom-docker-image)"
+  "en": "### How do I upload a custom Docker Image?\n\nSee the official guide: [Upload a Custom Docker Image](/docs/upload-custom-docker-image)",
+  "ja": "### カスタム Docker イメージをアップロードするにはどうすればよいですか？\n\n公式ガイドをご参照ください：[カスタム Docker イメージをアップロード](/docs/upload-custom-docker-image)"
  },
  "9936360cbbbd1df8": {
   "zh": "### Image 檔案過大，網路不穩或切換頁面導致上傳中斷怎麼辦？\n\n平台支援斷點續傳。即使上傳過程中斷，也可以從中斷位置繼續上傳，不需要重新開始。",
-  "en": "### My Image file is large, and the upload was interrupted by an unstable network or switching pages. What should I do?\n\nThe platform supports resumable uploads. Even if the upload is interrupted, you can continue from where it stopped without starting over.",
-  "ja": "### Image ファイルが大きく、ネットワークの不安定やページの切り替えでアップロードが中断した場合はどうすればよいですか？\n\nプラットフォームはレジューム（中断箇所からの再開）アップロードに対応しています。アップロードが中断しても、最初からやり直す必要はなく、中断した位置から再開できます。"
+  "en": "### What should I do if an Image file is too large and an unstable network connection or page navigation interrupts the upload?\n\nThe platform supports resumable uploads. Even if the upload is interrupted, you can continue uploading from where it stopped without restarting.",
+  "ja": "### Image ファイルが大きく、ネットワークが不安定だったりページを切り替えたりしてアップロードが中断された場合はどうすればよいですか？\n\nプラットフォームはレジュームアップロードに対応しています。アップロードが中断された場合でも、中断した位置からアップロードを続行でき、最初からやり直す必要はありません。"
  },
  "197c9acf1f189902": {
   "zh": "### 檔名後綴 `.partial` 是什麼意思？\n\n`.partial` 是系統在檔案上傳期間產生的暫存檔。上傳完成後會自動消失，不影響正常使用。",
-  "en": "### What does the `.partial` file suffix mean?\n\n`.partial` is a temporary file generated by the system while a file is uploading. It disappears automatically after the upload completes and does not affect normal use.",
-  "ja": "### ファイル名の末尾にある `.partial` とは何ですか？\n\n`.partial` は、ファイルのアップロード中にシステムが生成する一時ファイルです。アップロードが完了すると自動的に消え、通常の利用には影響しません。"
+  "en": "### What does the `.partial` file extension mean?\n\n`.partial` is a temporary file generated by the system while a file is being uploaded. It disappears automatically after the upload is complete and does not affect normal use.",
+  "ja": "### ファイル名の拡張子 `.partial` とは何ですか？\n\n`.partial` は、ファイルのアップロード中にシステムが生成する一時ファイルです。アップロード完了後に自動的に消えるため、通常の利用には影響しません。"
  },
  "6d6895bc0dd8bc3e": {
   "zh": "## Auto Deploy 與 API 自動化",
@@ -266,18 +256,18 @@
  },
  "723ae00ba444c757": {
   "zh": "### 是否支援自動擴縮？\n\n支援。平台提供 Auto Deploy 功能，可在收到請求時自動建立實例、啟動服務，並在閒置後釋放實例。\n\n典型流程如下：\n\n1. 客戶請求 Auto Deploy 連結。\n2. Glows.ai 後端依設定建立實例。\n3. 執行您設定的 Service Start Command。\n4. 將請求轉發至您設定的服務連接埠。\n5. 回傳處理結果。\n6. 若超過您設定的閒置時間（Instance Idle Retention Period）沒有新的請求，平台會自動釋放實例。\n\n若有併發需求，建議使用自有流量分配策略搭配多個 Auto Deploy 設定。",
-  "en": "### Is auto scaling supported?\n\nYes. The platform provides Auto Deploy, which automatically creates an instance and starts the service when a request is received, and releases the instance after it becomes idle.\n\nThe typical flow is:\n\n1. The client requests the Auto Deploy link.\n2. The Glows.ai backend creates an instance based on your configuration.\n3. The Service Start Command you configured is executed.\n4. The request is forwarded to the service port you configured.\n5. The result is returned.\n6. If no new requests arrive within the idle time you configured (Instance Idle Retention Period), the platform automatically releases the instance.\n\nIf you have concurrency requirements, we recommend using your own traffic distribution strategy together with multiple Auto Deploy configurations.",
-  "ja": "### オートスケーリングに対応していますか？\n\n対応しています。プラットフォームの Auto Deploy 機能では、リクエストを受け取ると自動でインスタンスを作成してサービスを起動し、アイドル状態になるとインスタンスを解放します。\n\n一般的な流れは次のとおりです：\n\n1. クライアントが Auto Deploy のリンクにリクエストを送ります。\n2. Glows.ai のバックエンドが設定に基づいてインスタンスを作成します。\n3. 設定した Service Start Command が実行されます。\n4. 設定したサービスポートにリクエストが転送されます。\n5. 処理結果が返されます。\n6. 設定したアイドル時間（Instance Idle Retention Period）を超えて新しいリクエストがない場合、プラットフォームが自動でインスタンスを解放します。\n\n同時実行が必要な場合は、独自のトラフィック分散の仕組みと複数の Auto Deploy 設定を組み合わせることをおすすめします。"
+  "en": "### Is automatic scaling supported?\n\nYes. The platform provides the Auto Deploy feature, which can automatically create instances and start services when requests are received, then release instances after they become idle.\n\nA typical workflow is as follows:\n\n1. A client sends a request to the Auto Deploy link.\n2. The Glows.ai backend creates an instance according to the configuration.\n3. It runs the Service Start Command you configured.\n4. It forwards the request to the service port you configured.\n5. It returns the processing result.\n6. If no new requests are received for longer than the configured idle time (Instance Idle Retention Period), the platform automatically releases the instance.\n\nIf you have concurrency requirements, we recommend using your own traffic distribution strategy together with multiple Auto Deploy configurations.",
+  "ja": "### 自動スケーリングに対応していますか？\n\nはい。プラットフォームでは Auto Deploy 機能を提供しており、リクエストを受信すると自動的にインスタンスを作成してサービスを起動し、アイドル状態になった後にインスタンスを解放できます。\n\n一般的なフローは以下のとおりです：\n\n1. クライアントが Auto Deploy リンクにリクエストを送信します。\n2. Glows.ai バックエンドが設定に従ってインスタンスを作成します。\n3. 設定した Service Start Command を実行します。\n4. 設定したサービスのポートにリクエストを転送します。\n5. 処理結果を返します。\n6. 設定したアイドル時間（Instance Idle Retention Period）を超えて新しいリクエストがない場合、プラットフォームがインスタンスを自動的に解放します。\n\n同時実行の要件がある場合は、独自のトラフィック分散戦略と複数の Auto Deploy 設定を組み合わせることをおすすめします。"
  },
- "2cd0dd2b564d9c1c": {
-  "zh": "### 是否提供 CLI 或 API 自動部署？\n\n- **API**：有。Glows.ai 提供 SDK HTTP API，可以用程式建立、查詢、釋放實例，也能設定 port、網路與 Snapshot。SDK Token 可自行建立：開啟 [https://platform.glows.ai/profile](https://platform.glows.ai/profile) → `Platform Setting` → `SDK Token` → `New Token`。API 文件：[https://sdkdoc.glows.ai](https://sdkdoc.glows.ai)\n- **Auto Deploy**：目前透過網頁設定，SDK API 沒有 Auto Deploy 的功能。需要用程式控制開關機時，可改用 SDK API 直接操作實例。",
-  "en": "### Is CLI or API-based auto deployment available?\n\n- **API**: Yes. Glows.ai provides an SDK HTTP API that lets you create, query, and release instances programmatically, as well as configure ports, networking, and Snapshots. You can create an SDK Token yourself: open [https://platform.glows.ai/profile](https://platform.glows.ai/profile) → `Platform Setting` → `SDK Token` → `New Token`. API documentation: [https://sdkdoc.glows.ai](https://sdkdoc.glows.ai)\n- **Auto Deploy**: Currently configured through the web interface; the SDK API does not include Auto Deploy features. If you need to control instance start/stop programmatically, use the SDK API to operate instances directly.",
-  "ja": "### CLI や API による自動デプロイは提供されていますか？\n\n- **API**：提供しています。Glows.ai は SDK HTTP API を提供しており、プログラムからインスタンスの作成・取得・解放のほか、ポート、ネットワーク、Snapshot の設定も行えます。SDK Token はご自身で作成できます：[https://platform.glows.ai/profile](https://platform.glows.ai/profile) を開き → `Platform Setting` → `SDK Token` → `New Token`。API ドキュメント：[https://sdkdoc.glows.ai](https://sdkdoc.glows.ai)\n- **Auto Deploy**：現在は Web 画面で設定します。SDK API には Auto Deploy の機能はありません。プログラムで起動・停止を制御したい場合は、SDK API でインスタンスを直接操作してください。"
+ "8f805a8ea3a757da": {
+  "zh": "### 是否提供 CLI 或 API 自動部署？\n\n- **API**：有。Glows.ai 提供 SDK HTTP API，可以用程式建立、查詢、釋放實例，也能設定 port、網路與 Snapshot。SDK Token 可自行建立：開啟 `https://platform.glows.ai/profile` → `Platform Setting` → `SDK Token` → `New Token`。API 文件：[https://sdkdoc.glows.ai](https://sdkdoc.glows.ai)\n- **Auto Deploy**：目前透過網頁設定，SDK API 沒有 Auto Deploy 的功能。需要用程式控制開關機時，可改用 SDK API 直接操作實例。",
+  "en": "### Is CLI or API-based automated deployment available?\n\n- **API**: Yes. Glows.ai provides an SDK HTTP API that you can use to create, query, and release instances, as well as configure ports, networking, and Snapshots. You can create an SDK Token yourself: open `https://platform.glows.ai/profile` → `Platform Setting` → `SDK Token` → `New Token`. API documentation: [https://sdkdoc.glows.ai](https://sdkdoc.glows.ai)\n- **Auto Deploy**: It is currently configured through the web interface, and the SDK API does not provide Auto Deploy functionality. If you need to programmatically control startup and shutdown, you can use the SDK API to operate instances directly.",
+  "ja": "### CLI または API による自動デプロイは利用できますか？\n\n- **API**：はい。Glows.ai は SDK HTTP API を提供しており、プログラムからインスタンスの作成、照会、解放、およびポート、ネットワーク、Snapshot の設定を行えます。SDK Token はご自身で作成できます：`https://platform.glows.ai/profile` → `Platform Setting` → `SDK Token` → `New Token` を開いてください。API ドキュメント：[https://sdkdoc.glows.ai](https://sdkdoc.glows.ai)\n- **Auto Deploy**：現在は Web 画面から設定します。SDK API には Auto Deploy 機能はありません。プログラムで起動・停止を制御する必要がある場合は、SDK API でインスタンスを直接操作できます。"
  },
  "bcefb59504e8521d": {
   "zh": "### 是否可透過 API 開關機器以避免閒置費用？\n\n可以。用 SDK API 建立實例（`POST /instance`），不用時釋放（`DELETE /instance`）。",
-  "en": "### Can I start and stop machines via API to avoid idle charges?\n\nYes. Create an instance with the SDK API (`POST /instance`) and release it when not in use (`DELETE /instance`).",
-  "ja": "### アイドル時の費用を避けるため、API でマシンの起動・停止はできますか？\n\nできます。SDK API でインスタンスを作成し（`POST /instance`）、使わないときは解放します（`DELETE /instance`）。"
+  "en": "### Can I start and stop machines through the API to avoid idle charges?\n\nYes. Create an instance using the SDK API (`POST /instance`) and release it when it is no longer needed (`DELETE /instance`).",
+  "ja": "### アイドル時の課金を避けるため、API でマシンを起動・停止できますか？\n\nはい。SDK API でインスタンスを作成し（`POST /instance`）、不要になったら解放します（`DELETE /instance`）。"
  },
  "81e0d0879be21851": {
   "zh": "## 網路與企業方案",
@@ -286,23 +276,23 @@
  },
  "50930c45289cf5f0": {
   "zh": "### 平台是否販售網路流量？是否提供固定頻寬或固定 IP？\n\n一般情況下，平台不另外收取資料傳輸費。固定 IP（Bind IP）可直接在平台上購買。若需要固定 1Gbps 頻寬等進階網路能力，可申請加購，由業務與技術團隊確認需求後啟用。",
-  "en": "### Does the platform sell network traffic? Is fixed bandwidth or a fixed IP available?\n\nIn general, the platform does not charge separately for data transfer. A fixed IP (Bind IP) can be purchased directly on the platform. If you need advanced networking capabilities such as fixed 1Gbps bandwidth, you can apply for an add-on, which will be enabled after our sales and technical teams confirm your requirements.",
-  "ja": "### ネットワーク通信量は販売していますか？固定帯域や固定 IP は提供していますか？\n\n通常、プラットフォームではデータ転送料金を別途いただいていません。固定 IP（Bind IP）はプラットフォーム上で直接購入できます。固定 1Gbps 帯域などの高度なネットワーク機能が必要な場合は、追加購入をお申し込みいただけます。営業・技術チームが要件を確認した上で有効化します。"
+  "en": "### Does the platform sell network traffic? Are fixed bandwidth or fixed IP addresses available?\n\nUnder normal circumstances, the platform does not charge additional data transfer fees. Fixed IP addresses (Bind IP) can be purchased directly on the platform. If you need advanced network capabilities, such as fixed 1Gbps bandwidth, you can apply to purchase them as an add-on. The sales and technical teams will confirm your requirements before enabling the service.",
+  "ja": "### プラットフォームではネットワークトラフィックを販売していますか？固定帯域幅または固定 IP は利用できますか？\n\n通常、プラットフォームではデータ転送費用を別途請求しません。固定 IP（Bind IP）はプラットフォーム上で直接購入できます。固定 1Gbps 帯域幅などの高度なネットワーク機能が必要な場合は、追加購入を申請できます。営業チームと技術チームが要件を確認した後に有効化します。"
  },
  "10a501e516108f96": {
   "zh": "### 是否可使用企業私有網段或 VPN 限定存取？\n\n可以。平台已提供 IP ACL 功能，可設定允許存取實例的 IP，例如只允許公司 VPN 網段連線。",
-  "en": "### Can access be restricted to an enterprise private network or VPN?\n\nYes. The platform provides an IP ACL feature that lets you set which IPs are allowed to access an instance, for example allowing connections only from your company's VPN network.",
-  "ja": "### 企業のプライベートネットワークや VPN からのアクセスに限定できますか？\n\nできます。プラットフォームでは IP ACL 機能を提供しており、インスタンスへのアクセスを許可する IP を設定できます。例えば、社内 VPN のネットワークからの接続のみを許可することができます。"
+  "en": "### Can I use a private enterprise network range or restrict access through a VPN?\n\nYes. The platform provides an IP ACL feature that lets you configure IP addresses allowed to access instances, for example, allowing connections only from your company's VPN network range.",
+  "ja": "### 企業のプライベートネットワーク範囲を使用したり、VPN によるアクセス制限を設定したりできますか？\n\nはい。プラットフォームでは IP ACL 機能を提供しており、インスタンスへのアクセスを許可する IP を設定できます。たとえば、会社の VPN ネットワーク範囲からの接続のみを許可できます。"
  },
  "7ffb047ad5675cbe": {
   "zh": "### 既有伺服器或 GPU 機器可以整合進 Glows.ai 嗎？\n\n可透過混合雲或私有雲方案進行專案評估，將本地 CPU/GPU 機器整合為運算資源池的一部分。具體可行性需由技術團隊根據硬體、網路與部署需求確認。\n\n如有需求，請[聯繫我們](#聯繫我們)。",
-  "en": "### Can existing servers or GPU machines be integrated into Glows.ai?\n\nThis can be evaluated as a hybrid cloud or private cloud project, integrating local CPU/GPU machines into part of the compute resource pool. Feasibility must be confirmed by our technical team based on your hardware, network, and deployment requirements.\n\nIf you are interested, please [contact us](#contact-us).",
-  "ja": "### 既存のサーバーや GPU マシンを Glows.ai に統合できますか？\n\nハイブリッドクラウドまたはプライベートクラウドのプロジェクトとして検討し、ローカルの CPU/GPU マシンを計算リソースプールの一部として統合できます。具体的な可否は、ハードウェア、ネットワーク、デプロイ要件に基づいて技術チームが確認します。\n\nご希望の場合は、[お問い合わせ](#お問い合わせ)ください。"
+  "en": "### Can existing servers or GPU machines be integrated into Glows.ai?\n\nProject feasibility can be assessed through hybrid cloud or private cloud plans to integrate on-premises CPU/GPU machines as part of a compute resource pool. Specific feasibility must be confirmed by the technical team based on hardware, network, and deployment requirements.\n\nIf you have such needs, please [Contact Us](#聯繫我們).",
+  "ja": "### 既存のサーバーや GPU マシンを Glows.ai に統合できますか？\n\nハイブリッドクラウドまたはプライベートクラウドプランを通じてプロジェクト評価を行い、オンプレミスの CPU/GPU マシンをコンピューティングリソースプールの一部として統合できます。具体的な実現可能性は、ハードウェア、ネットワーク、デプロイ要件に基づき、技術チームが確認する必要があります。\n\nご要望がある場合は、[お問い合わせ](#聯繫我們)ください。"
  },
  "210608523029cff9": {
   "zh": "### 私有雲是否支援 CPU 機器加入並統一管理？\n\n支援。私有雲方案可依需求整合本地非 GPU 機器，並提供統一管理與調度能力。具體方案需經專案評估。",
-  "en": "### Does the private cloud support adding CPU machines for unified management?\n\nYes. The private cloud solution can integrate local non-GPU machines as needed and provide unified management and scheduling. The specific solution requires project evaluation.",
-  "ja": "### プライベートクラウドに CPU マシンを追加して一元管理できますか？\n\nできます。プライベートクラウドでは、必要に応じてローカルの GPU 非搭載マシンを統合し、一元的な管理とスケジューリングを提供します。具体的なプランはプロジェクトごとに検討が必要です。"
+  "en": "### Does the private cloud support adding CPU machines and managing them centrally?\n\nYes. Private cloud plans can integrate local non-GPU machines as needed and provide centralized management and scheduling capabilities. Specific plans require project assessment.",
+  "ja": "### プライベートクラウドでは CPU マシンの追加と一元管理をサポートしていますか？\n\nはい。プライベートクラウドプランでは、必要に応じてローカルの非 GPU マシンを統合し、一元管理とスケジューリング機能を提供できます。具体的なプランにはプロジェクト評価が必要です。"
  },
  "e891932211fa5eff": {
   "zh": "## GPU 資源",
@@ -311,23 +301,28 @@
  },
  "5348c36e2947d313": {
   "zh": "### H100/H200 GPU 是否支援 NVIDIA MIG 切分？\n\nGlows.ai 平台部署的 H100/H200 GPU 支援 NVIDIA MIG 能力。具體開放方式與設定需依產品方案與實際資源情況確認。",
-  "en": "### Do H100/H200 GPUs support NVIDIA MIG partitioning?\n\nThe H100/H200 GPUs deployed on the Glows.ai platform support NVIDIA MIG. The specific availability and configuration depend on the product plan and actual resource conditions.",
-  "ja": "### H100/H200 GPU は NVIDIA MIG による分割に対応していますか？\n\nGlows.ai プラットフォームに導入されている H100/H200 GPU は NVIDIA MIG に対応しています。具体的な提供方法や設定は、製品プランと実際のリソース状況に応じて確認が必要です。"
+  "en": "### Do H100/H200 GPUs support NVIDIA MIG partitioning?\n\nH100/H200 GPUs deployed on the Glows.ai platform support NVIDIA MIG capabilities. The specific availability and configuration depend on the product plan and actual resource availability.",
+  "ja": "### H100/H200 GPU は NVIDIA MIG の分割をサポートしていますか？\n\nGlows.ai プラットフォームに導入されている H100/H200 GPU は、NVIDIA MIG 機能をサポートしています。具体的な提供方法と設定は、製品プランおよび実際のリソース状況に応じて確認が必要です。"
  },
  "18119e18f4005702": {
   "zh": "### GPU 是否都是整片租賃？\n\n目前平台主要提供整片 GPU 租賃。",
-  "en": "### Are GPUs only rented as whole cards?\n\nThe platform currently mainly offers whole-GPU rentals.",
-  "ja": "### GPU は 1 枚単位でのレンタルのみですか？\n\n現在、プラットフォームでは主に GPU 1 枚単位でのレンタルを提供しています。"
+  "en": "### Are GPUs available only for full-GPU rental?\n\nCurrently, the platform primarily offers full-GPU rental.",
+  "ja": "### GPU はすべてフル GPU 単位でのレンタルですか？\n\n現在、プラットフォームでは主にフル GPU 単位でのレンタルを提供しています。"
  },
  "1a35ad5ef12537ff": {
   "zh": "### GPU 之間是否支援 NCCL 通訊？\n\n支援。NCCL 可用於分散式訓練與多 GPU 資料同步。",
-  "en": "### Is NCCL communication between GPUs supported?\n\nYes. NCCL can be used for distributed training and multi-GPU data synchronization.",
-  "ja": "### GPU 間の NCCL 通信に対応していますか？\n\n対応しています。NCCL は分散トレーニングや複数 GPU 間のデータ同期に利用できます。"
+  "en": "### Is NCCL communication supported between GPUs?\n\nYes. NCCL can be used for distributed training and multi-GPU data synchronization.",
+  "ja": "### GPU 間で NCCL 通信はサポートされていますか？\n\nはい。NCCL は分散トレーニングおよび複数 GPU 間のデータ同期に使用できます。"
  },
- "e4606d7f5c53a64d": {
-  "zh": "### vGPU 功能是否有上線計畫？\n\nvGPU 目前尚未公布正式上線時間。若您有部分 GPU 記憶體、成本控制或虛擬化 GPU 相關需求，可彙整使用情境並寄至 [support@glows.ai](mailto:support@glows.ai) 提供給我們評估。",
-  "en": "### Are there plans to launch vGPU?\n\nThere is no official launch date for vGPU yet. If you have needs related to partial GPU memory, cost control, or virtualized GPUs, please summarize your use case and send it to us at [support@glows.ai](mailto:support@glows.ai) for evaluation.",
-  "ja": "### vGPU 機能の提供予定はありますか？\n\nvGPU の正式な提供開始時期は、まだ発表されていません。GPU メモリの一部利用、コスト管理、仮想化 GPU に関するご要望がある場合は、利用シナリオをまとめて [support@glows.ai](mailto:support@glows.ai) までお送りください。検討いたします。"
+ "796af1ce80a6eb7c": {
+  "zh": "### VGPU 功能是否有上線計畫？\n\nVGPU 目前尚未公布正式上線時間。若您有部分 GPU 記憶體、成本控制或虛擬化 GPU 相關需求，可彙整使用情境並提供給我們評估。",
+  "en": "### Is there a launch plan for the vGPU feature?\n\nA formal launch date for vGPU has not yet been announced. If you have needs related to partial GPU memory, cost control, or GPU virtualization, you can compile your use cases and provide them to us for evaluation.",
+  "ja": "### vGPU 機能の提供開始予定はありますか？\n\nvGPU の正式な提供開始時期は、現在のところ発表されていません。GPU メモリの一部利用、コスト管理、または GPU 仮想化に関するご要望がある場合は、利用シナリオをまとめて評価のためにご提供ください。"
+ },
+ "f1e839faa56545bb": {
+  "zh": "### 問題：`測試：這是新的一題？`\n\n答案：`這是測試答案。`",
+  "en": "### Question: `測試：這是新的一題？`\n\nAnswer: `這是測試答案。`",
+  "ja": "### 質問：`測試：這是新的一題？`\n\n回答：`這是測試答案。`"
  },
  "2550d264ddffb448": {
   "zh": "## 應用程式（ComfyUI、FramePack）",
@@ -336,63 +331,73 @@
  },
  "98da78163baebb45": {
   "zh": "### 使用 FramePack 等工具產生影片後無法下載，該怎麼處理？\n\n請先確認實例尚未釋放，然後嘗試透過 JupyterLab 手動下載：\n\n1. 進入該實例的 JupyterLab。\n2. 前往 `/FramePack/outputs/`。\n3. 找到產生的 `.mp4` 檔案。\n4. 在檔案上按一下右鍵，選擇 `Download`。\n\n若仍無法下載，請截圖並[聯絡平台技術支援](#聯繫我們)。",
-  "en": "### Videos generated with tools such as FramePack can't be downloaded. What should I do?\n\nFirst make sure the instance has not been released, then try downloading manually through JupyterLab:\n\n1. Open JupyterLab for the instance.\n2. Go to `/FramePack/outputs/`.\n3. Find the generated `.mp4` file.\n4. Right-click the file and select `Download`.\n\nIf you still can't download it, please take a screenshot and [contact platform technical support](#contact-us).",
-  "ja": "### FramePack などのツールで生成した動画をダウンロードできない場合はどうすればよいですか？\n\nまずインスタンスがまだ解放されていないことを確認し、JupyterLab から手動でダウンロードしてみてください：\n\n1. 該当インスタンスの JupyterLab を開きます。\n2. `/FramePack/outputs/` に移動します。\n3. 生成された `.mp4` ファイルを探します。\n4. ファイルを右クリックし、`Download` を選択します。\n\nそれでもダウンロードできない場合は、スクリーンショットを撮って[プラットフォームの技術サポート](#お問い合わせ)にご連絡ください。"
+  "en": "### What should I do if I cannot download videos after generating them with tools such as FramePack?\n\nFirst, confirm that the instance has not been released, then try downloading the file manually through JupyterLab:\n\n1. Open JupyterLab for the instance.\n2. Go to `/FramePack/outputs/`.\n3. Find the generated `.mp4` file.\n4. Right-click the file and select `Download`.\n\nIf you still cannot download it, please take a screenshot and [contact platform technical support](#聯繫我們).",
+  "ja": "### FramePack などのツールで動画を生成した後にダウンロードできない場合は、どうすればよいですか？\n\nまず、インスタンスが解放されていないことを確認してから、JupyterLab で手動ダウンロードをお試しください：\n\n1. 該当するインスタンスの JupyterLab を開きます。\n2. `/FramePack/outputs/` に移動します。\n3. 生成された `.mp4` ファイルを見つけます。\n4. ファイルを右クリックし、`Download` を選択します。\n\nそれでもダウンロードできない場合は、スクリーンショットを撮影して [プラットフォームの技術サポートにお問い合わせ](#聯繫我們)ください。"
  },
  "ecab437c771ff6f2": {
   "zh": "### ComfyUI 匯入工作流程後缺少自訂節點，如何處理？\n\n請先建立實例並載入工作流程，然後提供錯誤畫面或缺少節點的提示。平台技術支援可協助確認需要安裝的自訂節點或相依套件。",
-  "en": "### Custom nodes are missing after importing a workflow into ComfyUI. How do I fix this?\n\nFirst create an instance and load the workflow, then provide the error screen or the missing-node message. Platform technical support can help identify the custom nodes or dependencies that need to be installed.",
-  "ja": "### ComfyUI でワークフローをインポートした後、カスタムノードが不足している場合はどうすればよいですか？\n\nまずインスタンスを作成してワークフローを読み込み、エラー画面または不足しているノードの表示をご提供ください。必要なカスタムノードや依存パッケージの確認を、プラットフォームの技術サポートがお手伝いします。"
+  "en": "### How should I handle missing custom nodes after importing a workflow into ComfyUI?\n\nFirst, create an instance and load the workflow, then provide a screenshot of the error or the message indicating the missing nodes. Platform technical support can help confirm which custom nodes or dependencies need to be installed.",
+  "ja": "### ComfyUI にワークフローをインポートした後にカスタムノードが不足している場合は、どうすればよいですか？\n\nまずインスタンスを作成してワークフローを読み込み、エラー画面または不足しているノードに関するメッセージをご提供ください。プラットフォームの技術サポートが、インストールが必要なカスタムノードや依存パッケージの確認を支援します。"
  },
  "c96c3519540dea0c": {
   "zh": "### ComfyUI 測試 WAN 2.1 時提示缺少 Model，代表什麼？\n\n通常表示模型尚未正確載入。請確認模型檔案位置、工作流程設定與模型名稱是否正確；如仍無法解決，請提供錯誤截圖供技術支援分析。",
-  "en": "### What does it mean when ComfyUI reports a missing Model while testing WAN 2.1?\n\nIt usually means the model has not been loaded correctly. Please check that the model file location, workflow settings, and model name are correct. If the issue persists, please provide a screenshot of the error for technical support to analyze.",
-  "ja": "### ComfyUI で WAN 2.1 をテストすると Model が不足していると表示されるのはなぜですか？\n\n通常、モデルが正しく読み込まれていないことを示しています。モデルファイルの場所、ワークフローの設定、モデル名が正しいかを確認してください。それでも解決しない場合は、エラーのスクリーンショットをご提供いただければ技術サポートが分析いたします。"
+  "en": "### What does it mean when ComfyUI indicates that a Model is missing while testing WAN 2.1?\n\nThis usually means that the model has not been loaded correctly. Please confirm that the model file location, workflow settings, and model name are correct. If the issue persists, please provide a screenshot of the error for technical support to analyze.",
+  "ja": "### ComfyUI で WAN 2.1 をテストする際に Model が不足していると表示されるのは、どういう意味ですか？\n\n通常は、モデルが正しく読み込まれていないことを示します。モデルファイルの場所、ワークフロー設定、モデル名が正しいことをご確認ください。それでも解決しない場合は、技術サポートによる分析のため、エラーのスクリーンショットをご提供ください。"
  },
  "f3200ef5b7803e03": {
   "zh": "## 帳號、計費與儲值",
   "en": "## Account, Billing, and Top-Up",
   "ja": "## アカウント、課金、チャージ"
  },
- "fa0751958a99e2e6": {
-  "zh": "### 是否可以使用一般 Email 註冊，而不是 Gmail？\n\n目前系統預設支援 Gmail 和 GitHub 註冊。若您需要使用一般 Email 建立帳號，請寄信至 [support@glows.ai](mailto:support@glows.ai) 聯絡技術或業務團隊協助評估與處理。",
-  "en": "### Can I register with a regular email instead of Gmail?\n\nThe system currently supports registration with Gmail and GitHub by default. If you need to create an account with a regular email, please contact our technical or sales team at [support@glows.ai](mailto:support@glows.ai) for assistance.",
-  "ja": "### Gmail 以外の一般的なメールアドレスで登録できますか？\n\n現在、システムでは Gmail と GitHub での登録に標準対応しています。一般的なメールアドレスでアカウントを作成したい場合は、[support@glows.ai](mailto:support@glows.ai) まで技術チームまたは営業チームにご相談ください。"
+ "5112e5651d79c4af": {
+  "zh": "### 是否可以使用一般 Email 註冊，而不是 Gmail？\n\n目前系統預設支援 Gmail 和 GitHub 註冊。若您需要使用一般 Email 建立帳號，請聯絡技術或業務團隊協助評估與處理。",
+  "en": "### Can I register with a regular Email address instead of Gmail?\n\nThe system currently supports registration with Gmail and GitHub by default. If you need to create an account using a regular Email address, please contact the technical or sales team for evaluation and assistance.",
+  "ja": "### Gmail ではなく、一般の Email アドレスで登録できますか？\n\n現在、システムはデフォルトで Gmail と GitHub による登録に対応しています。一般の Email アドレスでアカウントを作成する必要がある場合は、技術チームまたは営業チームまでお問い合わせください。評価と対応を行います。"
  },
  "b4133a039648403a": {
   "zh": "### 線上儲值是否有最低金額？\n\n有。平台線上儲值最低金額為 10 美元，並以 10 美元為遞增單位。",
-  "en": "### Is there a minimum amount for online top-up?\n\nYes. The minimum online top-up amount is USD 10, in increments of USD 10.",
-  "ja": "### オンラインチャージに最低金額はありますか？\n\nあります。オンラインチャージの最低金額は 10 米ドルで、10 米ドル単位でチャージできます。"
+  "en": "### Is there a minimum amount for online top-up?\n\nYes. The minimum online top-up amount on the platform is USD 10, with increments of USD 10.",
+  "ja": "### オンラインチャージに最低金額はありますか？\n\nはい。プラットフォームでのオンラインチャージの最低金額は 10 米ドルで、10 米ドル単位でチャージできます。"
  },
  "e5dcdeb3652320f6": {
   "zh": "### 忘記儲值導致點數耗盡怎麼辦？\n\n點數耗盡後，系統會自動為執行中的實例建立快照並關閉實例。重新儲值後，您可從自動產生的快照恢復環境。",
-  "en": "### What happens if I forget to top up and run out of credits?\n\nWhen your credits run out, the system automatically creates a snapshot of running instances and shuts them down. After topping up again, you can restore your environment from the automatically generated snapshot.",
-  "ja": "### チャージを忘れてクレジットがなくなった場合はどうなりますか？\n\nクレジットがなくなると、システムが稼働中のインスタンスの Snapshot を自動的に作成し、インスタンスを停止します。再度チャージした後、自動作成された Snapshot から環境を復元できます。"
+  "en": "### What should I do if I forget to top up and run out of credits?\n\nAfter your credits are depleted, the system automatically creates a Snapshot for running instances and shuts them down. After topping up again, you can restore the environment from the automatically created Snapshot.",
+  "ja": "### チャージを忘れてクレジットを使い切った場合はどうすればよいですか？\n\nクレジットを使い切ると、システムは実行中のインスタンスの Snapshot を自動的に作成し、インスタンスを停止します。再度チャージした後、自動作成された Snapshot から環境を復元できます。"
  },
  "4d9a257cd5b5245d": {
   "zh": "### 是否有最低租用時數？\n\n沒有。平台採用 pay-as-you-go 計費模式，用多少付多少。實例未運作時不產生 GPU 運算費用，僅依實際使用情況收取儲存費用。",
-  "en": "### Is there a minimum rental duration?\n\nNo. The platform uses a pay-as-you-go billing model, so you only pay for what you use. No GPU compute charges are incurred when an instance is not running; only storage fees are charged based on actual usage.",
-  "ja": "### 最低レンタル時間はありますか？\n\nありません。プラットフォームは pay-as-you-go の従量課金制で、使った分だけお支払いいただきます。インスタンスが稼働していない間は GPU の計算費用は発生せず、実際の利用状況に応じたストレージ費用のみがかかります。"
+  "en": "### Is there a minimum rental period?\n\nNo. The platform uses a pay-as-you-go billing model, so you only pay for what you use. When an instance is not running, no GPU compute charges are incurred; only storage fees are charged based on actual usage.",
+  "ja": "### 最低利用時間はありますか？\n\nありません。プラットフォームは pay-as-you-go の課金モデルを採用しており、使用した分だけお支払いいただきます。インスタンスが稼働していない場合、GPU 演算料金は発生せず、実際の使用量に応じたストレージ料金のみが課金されます。"
+ },
+ "95d7c699c4ad1345": {
+  "zh": "### 是否支援關閉實例後停止運算費用，只保留儲存費用？\n\n支援。當您暫時不需要執行訓練或推論任務時，可以釋放實例（Instance）以停止 GPU 運算資源計費，並透過 DataDrive 與 Snapshot 保留需要的資料或環境。\n\n- 模型、資料集、程式碼等資料型檔案，建議存放於 DataDrive。DataDrive 支援在不啟動實例的情況下上傳與下載資料。\n- Python 套件、系統軟體、環境設定等需要下次沿用的內容，建議在釋放實例前按一下 `Take Snapshot` 建立環境快照。\n- Snapshot 會保存 DataDrive 以外的實例內部變更。Snapshot 越小，後續從快照建立新實例通常越快。\n\nDataDrive 與 Snapshot 需在 Storage Space 頁面購買儲存方案。您可依實際需求分配 DataDrive 與 Snapshot 的容量。",
+  "en": "### Can I stop compute charges after releasing an instance and retain only storage charges?\n\nYes. When you temporarily do not need to run training or inference tasks, you can release the instance (Instance) to stop billing for GPU compute resources, while retaining the necessary data or environment through DataDrive and Snapshot.\n\n- For data files such as models, datasets, and code, we recommend storing them in DataDrive. DataDrive supports uploading and downloading data without starting an instance.\n- For content you need to reuse later, such as Python packages, system software, and environment settings, click `Take Snapshot` before releasing the instance to create an environment Snapshot.\n- Snapshot preserves internal instance changes outside of DataDrive. The smaller the Snapshot, the faster it is generally to create a new instance from it.\n\nDataDrive and Snapshot require purchasing a storage plan on the Storage Space page. You can allocate capacity between DataDrive and Snapshot according to your actual needs.",
+  "ja": "### インスタンスを解放した後、演算料金を停止してストレージ料金だけを残すことはできますか？\n\nはい。トレーニングや推論タスクを一時的に実行する必要がない場合は、インスタンス（Instance）を解放して GPU 演算リソースの課金を停止し、DataDrive と Snapshot を通じて必要なデータや環境を保持できます。\n\n- モデル、データセット、コードなどのデータファイルは、DataDrive に保存することをおすすめします。DataDrive では、インスタンスを起動せずにデータをアップロードおよびダウンロードできます。\n- Python パッケージ、システムソフトウェア、環境設定など、次回も引き継ぐ必要がある内容は、インスタンスを解放する前に `Take Snapshot` をクリックして環境の Snapshot を作成することをおすすめします。\n- Snapshot には、DataDrive 以外で行ったインスタンス内部の変更が保存されます。Snapshot が小さいほど、通常はその Snapshot から新しいインスタンスをより速く作成できます。\n\nDataDrive と Snapshot は、Storage Space ページでストレージプランを購入する必要があります。実際のニーズに応じて、DataDrive と Snapshot の容量を配分できます。"
+ },
+ "4a61f282e8dec4d2": {
+  "zh": "### 實例釋放或租期結束後，實例硬碟上的資料會消失嗎？\n\n會。實例硬碟僅在實例運作期間有效，釋放後資料會被清除。\n\n建議將重要資料存放於 DataDrive；如需保留環境或已安裝軟體，請在釋放實例前建立 Snapshot。若不使用平台儲存，也可在釋放前透過 `scp` 等方式下載至本機。",
+  "en": "### Will data on the instance disk disappear after the instance is released or the rental period ends?\n\nYes. The instance disk is only valid while the instance is running, and its data is cleared after release.\n\nWe recommend storing important data in DataDrive. If you need to retain the environment or installed software, create a Snapshot before releasing the instance. If you do not use platform storage, you can also download the data locally via `scp` or other methods before release.",
+  "ja": "### インスタンスを解放した後、または利用期間終了後に、インスタンスディスク上のデータは消えますか？\n\nはい。インスタンスディスクはインスタンスの稼働中にのみ有効であり、解放後にデータは消去されます。\n\n重要なデータは DataDrive に保存することをおすすめします。環境やインストール済みソフトウェアを保持する必要がある場合は、インスタンスを解放する前に Snapshot を作成してください。プラットフォームのストレージを使用しない場合は、解放前に `scp` などでローカルへダウンロードすることもできます。"
  },
  "3669ea5fdc141813": {
   "zh": "### H100 GPU 價格是多少？\n\nH100 GPU 隨用隨付價格請以平台頁面顯示為準。長期租用或包月需求可[聯絡我們](#聯繫我們)洽談優惠方案。",
-  "en": "### What is the price of H100 GPUs?\n\nPlease refer to the platform page for H100 GPU pay-as-you-go pricing. For long-term rentals or monthly plans, please [contact us](#contact-us) for discounted pricing.",
-  "ja": "### H100 GPU の料金はいくらですか？\n\nH100 GPU の従量課金の料金は、プラットフォームのページの表示をご確認ください。長期レンタルや月額でのご利用については、[お問い合わせ](#お問い合わせ)いただければ割引プランをご案内します。"
+  "en": "### What is the price of an H100 GPU?\n\nFor H100 GPU pay-as-you-go pricing, please refer to the price displayed on the platform page. For long-term rentals or monthly plans, please [Contact Us](#聯繫我們) to discuss discounted options.",
+  "ja": "### H100 GPU の価格はいくらですか？\n\nH100 GPU の pay-as-you-go 価格は、プラットフォームページに表示される価格をご参照ください。長期利用または月額プランをご希望の場合は、割引プランについて[お問い合わせ](#聯繫我們)ください。"
  },
- "e5bd915425305d1b": {
-  "zh": "### 是否有大量或長期租用優惠？\n\n有。大量或長期租用可透過以下方式聯絡我們：\n\n- **Email:** [support@glows.ai](mailto:support@glows.ai)\n- **Discord:** [https://discord.com/invite/glowsai](https://discord.com/invite/glowsai)\n- **Line:** [https://lin.ee/fHcoDgG](https://lin.ee/fHcoDgG)",
-  "en": "### Are there discounts for bulk or long-term rentals?\n\nYes. For bulk or long-term rentals, please contact us through:\n\n- **Email:** [support@glows.ai](mailto:support@glows.ai)\n- **Discord:** [https://discord.com/invite/glowsai](https://discord.com/invite/glowsai)\n- **Line:** [https://lin.ee/fHcoDgG](https://lin.ee/fHcoDgG)",
-  "ja": "### 大量レンタルや長期レンタルの割引はありますか？\n\nあります。大量レンタルや長期レンタルについては、以下の方法でお問い合わせください：\n\n- **Email:** [support@glows.ai](mailto:support@glows.ai)\n- **Discord:** [https://discord.com/invite/glowsai](https://discord.com/invite/glowsai)\n- **Line:** [https://lin.ee/fHcoDgG](https://lin.ee/fHcoDgG)"
+ "41ca016a0def36dc": {
+  "zh": "### 是否有大量或長期租用優惠？\n\n有。大量或長期租用可透過以下方式聯絡我們：\n\n- Email: [support@glows.ai](mailto:support@glows.ai)\n- Discord: [https://discord.com/invite/glowsai](https://discord.com/invite/glowsai)\n- Line: [https://lin.ee/fHcoDgG](https://lin.ee/fHcoDgG)",
+  "en": "### Are discounts available for large-volume or long-term rentals?\n\nYes. For large-volume or long-term rentals, you can contact us through the following channels:\n\n- Email: [support@glows.ai](mailto:support@glows.ai)\n- Discord: [https://discord.com/invite/glowsai](https://discord.com/invite/glowsai)\n- Line: [https://lin.ee/fHcoDgG](https://lin.ee/fHcoDgG)",
+  "ja": "### 大量利用または長期利用の割引はありますか？\n\nはい。大量利用または長期利用については、以下の方法でお問い合わせいただけます：\n\n- Email： [support@glows.ai](mailto:support@glows.ai)\n- Discord： [https://discord.com/invite/glowsai](https://discord.com/invite/glowsai)\n- Line： [https://lin.ee/fHcoDgG](https://lin.ee/fHcoDgG)"
  },
  "f86a1477d1a2f57c": {
   "zh": "### 使用前是否需要支付訂閱費、設定費或最低使用費？\n\n不需要。一般使用情境無訂閱費、設定費或最低使用費。",
-  "en": "### Do I need to pay a subscription fee, setup fee, or minimum usage fee before using the platform?\n\nNo. In general use, there are no subscription fees, setup fees, or minimum usage fees.",
-  "ja": "### 利用前にサブスクリプション料金、初期費用、最低利用料金を支払う必要はありますか？\n\nありません。一般的なご利用では、サブスクリプション料金、初期費用、最低利用料金はかかりません。"
+  "en": "### Do I need to pay a subscription fee, setup fee, or minimum usage fee before use?\n\nNo. There are no subscription fees, setup fees, or minimum usage fees for standard use cases.",
+  "ja": "### 利用前にサブスクリプション料金、設定料金、または最低利用料金を支払う必要がありますか？\n\nいいえ。一般的な利用では、サブスクリプション料金、設定料金、最低利用料金はかかりません。"
  },
  "01ee22a3a6ea4155": {
   "zh": "### 軟體或平台合作客戶如何計價？\n\n可依使用量、儲存量與合作模式評估計費方案。若涉及代理、轉售或平台合作，可[聯絡業務團隊](#聯繫我們)洽談合作協議。",
-  "en": "### How is pricing determined for software or platform partners?\n\nBilling plans can be evaluated based on usage, storage, and the partnership model. For reselling, distribution, or platform partnerships, please [contact our sales team](#contact-us) to discuss a partnership agreement.",
-  "ja": "### ソフトウェアやプラットフォームの提携パートナーの料金はどのように決まりますか？\n\n使用量、ストレージ量、提携形態に応じて課金プランを検討します。代理店、再販、プラットフォーム提携については、[営業チーム](#お問い合わせ)にご相談いただき、提携契約を協議します。"
+  "en": "### How are software or platform partners billed?\n\nBilling plans can be evaluated based on usage volume, storage volume, and the partnership model. For agency, resale, or platform partnerships, please [contact the sales team](#聯繫我們) to discuss a partnership agreement.",
+  "ja": "### ソフトウェアまたはプラットフォームのパートナーはどのように課金されますか？\n\n使用量、ストレージ容量、提携モデルに応じて課金プランを検討できます。代理、再販、またはプラットフォーム提携に関する場合は、提携契約について[営業チームにお問い合わせ](#聯繫我們)ください。"
  },
  "42b48d6aef8046ab": {
   "zh": "## 服務保障與補償",
@@ -401,12 +406,17 @@
  },
  "2ebcbe90a731c463": {
   "zh": "### 是否提供 SLA？\n\n提供。平台目前主要針對硬體與儲存服務提供服務水準承諾：\n\n- 核心硬體服務：99% 可用性。\n- DataDrive 儲存服務：99.9% 可用性。\n\n具體條款以正式服務協議為準。",
-  "en": "### Do you provide an SLA?\n\nYes. The platform currently provides service level commitments mainly for hardware and storage services:\n\n- Core hardware services: 99% availability.\n- DataDrive storage service: 99.9% availability.\n\nSpecific terms are subject to the official service agreement.",
-  "ja": "### SLA はありますか？\n\nあります。現在、プラットフォームでは主にハードウェアとストレージサービスについてサービスレベルを保証しています：\n\n- コアハードウェアサービス：可用性 99%。\n- DataDrive ストレージサービス：可用性 99.9%。\n\n具体的な条件は、正式なサービス契約に準じます。"
+  "en": "### Do you provide an SLA?\n\nYes. The platform currently provides service level commitments primarily for hardware and storage services:\n\n- Core hardware services: 99% availability.\n- DataDrive storage services: 99.9% availability.\n\nSpecific terms are subject to the official service agreement.",
+  "ja": "### SLA は提供されていますか？\n\nはい。プラットフォームでは現在、主にハードウェアおよびストレージサービスについて、以下のサービスレベルを保証しています：\n\n- コアハードウェアサービス：99% の可用性。\n- DataDrive ストレージサービス：99.9% の可用性。\n\n具体的な条件は、正式なサービス契約に準じます。"
  },
  "6bd1feb3f02a26e7": {
   "zh": "### 若服務中斷，是否有備援與補償政策？\n\n若因硬體或平台原因導致租用的實例不可用，我們會儘快核查故障時間與原因，優先恢復服務與資料，並依情況提供補償。\n\n基礎補償參考：\n\n- 故障 1-3 小時：補償 6 小時。\n- 故障 6-12 小時：補償 12 小時。\n\n若故障造成資料遺失、任務中斷且無法恢復等重大影響，平台會依具體情況進一步評估。除物理硬碟故障等特殊情況外，正常已存資料通常不會遺失。重要資料建議優先存放於 DataDrive。",
-  "en": "### Is there a backup and compensation policy if the service is interrupted?\n\nIf a rented instance becomes unavailable due to hardware or platform issues, we will promptly investigate the outage time and cause, prioritize restoring service and data, and provide compensation as appropriate.\n\nBasic compensation reference:\n\n- Outage of 1-3 hours: 6 hours of compensation.\n- Outage of 6-12 hours: 12 hours of compensation.\n\nIf an outage causes major impact such as data loss or unrecoverable task interruption, the platform will further evaluate the specific situation. Except in special cases such as physical disk failure, stored data is normally not lost. We recommend storing important data on DataDrive first.",
-  "ja": "### サービスが中断した場合、バックアップや補償の方針はありますか？\n\nハードウェアまたはプラットフォームの原因でレンタル中のインスタンスが利用できなくなった場合、障害の時間と原因を速やかに調査し、サービスとデータの復旧を優先した上で、状況に応じて補償を行います。\n\n基本的な補償の目安：\n\n- 障害 1〜3 時間：6 時間分を補償。\n- 障害 6〜12 時間：12 時間分を補償。\n\n障害によってデータの消失やタスクの中断など、復旧できない重大な影響が生じた場合は、プラットフォームが個別に状況を評価します。物理ディスクの故障などの特殊な場合を除き、保存済みのデータが失われることは通常ありません。重要なデータは DataDrive に保存することをおすすめします。"
+  "en": "### Are there backup and compensation policies if service is interrupted?\n\nIf a rented instance becomes unavailable due to hardware or platform issues, we will verify the duration and cause of the failure as soon as possible, prioritize restoring services and data, and provide compensation as appropriate.\n\nBasic compensation reference:\n\n- Failure for 1-3 hours: 6 hours of compensation.\n- Failure for 6-12 hours: 12 hours of compensation.\n\nIf a failure has a significant impact, such as data loss or an unrecoverable task interruption, the platform will conduct a further assessment based on the specific circumstances. Except in special cases such as physical hard drive failures, normally stored data will generally not be lost. We recommend storing important data in DataDrive.",
+  "ja": "### サービスが中断した場合、バックアップおよび補償ポリシーはありますか？\n\nハードウェアまたはプラットフォームの問題によりレンタル中のインスタンスが利用できなくなった場合、できるだけ早く障害の時間と原因を確認し、サービスとデータの復旧を優先したうえで、状況に応じて補償を提供します。\n\n基本的な補償の目安：\n\n- 障害が 1-3 時間：6 時間分の補償。\n- 障害が 6-12 時間：12 時間分の補償。\n\nデータの消失、復旧できないタスクの中断など、障害により重大な影響が発生した場合は、プラットフォームが具体的な状況に応じて追加の評価を行います。物理ハードディスクの障害などの特殊な場合を除き、通常、保存済みのデータが失われることはありません。重要なデータは DataDrive に保存することをおすすめします。"
+ },
+ "b10b83904feebcc8": {
+  "zh": "### 新的FAQs測試，測試偵測Lark文檔更新\n\n這是測試",
+  "en": "### New FAQs test: testing detection of Lark document updates\n\nThis is a test.",
+  "ja": "### 新しい FAQ のテスト：Lark ドキュメントの更新検出テスト\n\nこれはテストです。"
  }
 }
