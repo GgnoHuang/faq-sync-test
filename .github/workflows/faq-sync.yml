@@ -4,6 +4,11 @@ name: FAQ sync from Lark
 
 on:
   workflow_dispatch:          # 在 Actions 分頁按「Run workflow」手動執行
+    inputs:
+      retranslate_all:
+        description: "全部重翻（英文、日文全部照最新的 glossary.md 重新翻譯）"
+        type: boolean
+        default: false
   schedule:                   # 每小時自動跑一次；沒有修改就不動作、也不發通知
     - cron: "17 * * * *"      # 每小時的第 17 分（避開整點，GitHub 整點常延遲）
 
@@ -30,6 +35,7 @@ jobs:
           LARK_WEBHOOK_URL: ${{ secrets.LARK_WEBHOOK_URL }}   # 選填：沒設就不發 Lark 通知
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}       # 翻譯英文、日文用
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}              # 模型名稱，放在 Variables（不是 Secrets）
+          RETRANSLATE_ALL: ${{ inputs.retranslate_all }}       # 定時執行時是空的，等於不重翻
           REPO_DIR: ${{ github.workspace }}
           TARGET_PATH: i18n/zh-TW/docusaurus-plugin-content-docs/current/docs/29-faqs.md
           EN_PATH: docs/docs/29-faqs.md

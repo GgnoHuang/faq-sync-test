@@ -14,6 +14,7 @@
   用網站上現有的三語版本建立記錄簿（三個檔案的結構要一一對應）。
 """
 import hashlib
+from collections import Counter
 import json
 import os
 import re
@@ -55,41 +56,22 @@ SYSTEM_PROMPT = """You translate the Glows.ai GPU cloud platform FAQ from Tradit
 Input: JSON {"items": [{"id": "...", "zh": "<markdown>"}]}
 Output: JSON only, {"items": [{"id": "...", "en": "<markdown>", "ja": "<markdown>"}]} with every id.
 
-Markdown rules (very important):
+Markdown rules (must follow, checked by a program):
 - Keep the exact Markdown structure: same heading level (#, ##, ###), same lists, same blank lines, same number of code blocks.
-- Do NOT change anything inside code blocks or inline code (`...`), URLs, link targets, image paths, email addresses, or numbers.
-- Translate only the visible link text. Keep link targets exactly as they are.
-- Keep UI button and tab names in English as they appear on the platform (e.g. `New Port Forwarding`, `Access`, `Take Snapshot`, `Storage Space`, `Modify`, `Update`, `Upgrade`, `Copy`, `Monitor`).
+- Text inside inline code (`...`) and code blocks must stay character-for-character identical. Never change half-width characters inside backticks to full-width. Do not add backticks that are not in the Chinese text.
+- URLs, link targets (the part inside ( ) of a link), image paths, and email addresses must stay identical. Translate only the visible link text.
 
-Do not translate these names: VM, Container, DataDrive, Snapshot, Storage, Image, Auto Deploy, Port Forwarding, SDK API, Bind IP, Public IP, vGPU, MIG, JupyterLab, ComfyUI, FramePack.
+Follow the glossary and writing rules below. They are written in Chinese for the human editors; apply them to the English and Japanese output.
 
-Glossary (zh-TW → en → ja):
-- 實例 → instance → インスタンス
-- 連接埠 → port → ポート
-- 映像檔 / Image → Image → イメージ / Image
-- Storage 方案 → Storage Plans → Storage プラン
-- 儲存空間 → storage → ストレージ
-- 計費 → billing → 課金
-- 儲值 → top-up → チャージ
-- 聯繫我們 → Contact Us → お問い合わせ
-
-Section titles (zh-TW → en → ja):
-- 實例類型與權限 → Instance Types and Permissions → インスタンスの種類と権限
-- 連線與連接埠 → Connections and Ports → 接続とポート
-- Storage 方案 → Storage Plans → Storage プラン
-- 自訂映像檔 → Custom Images → カスタムイメージ
-- Auto Deploy 與 API 自動化 → Auto Deploy and API Automation → Auto Deploy と API による自動化
-- 網路與企業方案 → Network and Enterprise Plans → ネットワークと企業向けプラン
-- GPU 資源 → GPU Resources → GPU リソース
-- 應用程式（ComfyUI、FramePack） → Applications (ComfyUI, FramePack) → アプリケーション（ComfyUI、FramePack）
-- 帳號、計費與儲值 → Account, Billing, and Top-Up → アカウント、課金、チャージ
-- 服務保障與補償 → Service Guarantees and Compensation → サービス保証と補償
-
-Style:
-- English: plain documentation tone. Each FAQ question is a full question sentence.
-- Japanese: です／ます form. Polite requests like「ご参照ください」「お気軽に…ください」. Put a half-width space between Japanese and English words or numbers (e.g.「Docker や K8s」「2 種類」). Use full-width punctuation（）、：.
-- Keep the meaning exactly. Do not add or remove information.
 """
+
+
+def load_glossary():
+    path = os.environ.get("GLOSSARY_PATH") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "glossary.md")
+    try:
+        return open(path, encoding="utf-8").read()
+    except OSError:
+        return ""
 
 
 # ---------- 拆成一塊一塊 ----------
@@ -145,7 +127,7 @@ def ai_translate(items, examples):
     model = os.environ.get("OPENAI_MODEL")
     if not api_key or not model:
         raise RuntimeError("沒有設定 OPENAI_API_KEY 或 OPENAI_MODEL，無法翻譯")
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    messages = [{"role": "system", "content": SYSTEM_PROMPT + load_glossary()}]
     if examples:
         messages.append({"role": "user", "content": json.dumps(
             {"items": [{"id": f"ex{i}", "zh": e["zh"]} for i, e in enumerate(examples)]}, ensure_ascii=False)})
@@ -168,11 +150,15 @@ def ai_translate(items, examples):
 
 
 def same_shape(zh, other):
-    """翻譯後的結構要跟中文一樣：標題層級、程式碼區塊數量、連結數量。"""
+    """翻譯後的結構要跟中文一樣：標題層級、程式碼區塊、反引號內容、連結目標。"""
     head = lambda t: re.match(r"^#+ ", t).group(0) if re.match(r"^#+ ", t) else ""
+    code_blocks = lambda t: re.findall(r"```.*?```", t, re.S)
+    inline = lambda t: Counter(re.findall(r"`[^`\n]+`", re.sub(r"```.*?```", "", t, flags=re.S)))
+    targets = lambda t: sorted(re.findall(r"\]\(([^)]*)\)", t))
     return (head(zh) == head(other)
-            and zh.count("```") == other.count("```")
-            and len(re.findall(r"\]\(", zh)) == len(re.findall(r"\]\(", other)))
+            and code_blocks(zh) == code_blocks(other)
+            and not (inline(zh) - inline(other))      # 中文的反引號內容，翻譯裡一個都不能少、不能改
+            and targets(zh) == targets(other))
 
 
 # ---------- 主流程 ----------
@@ -180,12 +166,16 @@ def build(zh_md, cache, translate=None, batch_size=8):
     """回傳 (en_md, ja_md, 新的記錄簿, 這次交給 AI 翻的塊數)"""
     translate = translate or ai_translate
     units = split_units(zh_md, "zh")
+    retranslate_all = os.environ.get("RETRANSLATE_ALL", "").lower() in ("true", "1", "yes")
+    old_cache = dict(cache)
+    if retranslate_all:
+        cache = {}
     todo = [(k, t) for k, t in units if key(t) not in cache]
     seen = set()
     todo = [(k, t) for k, t in todo if not (key(t) in seen or seen.add(key(t)))]
 
     if todo:
-        examples = [v for v in cache.values() if v["zh"].startswith("### ")][:2]
+        examples = [v for v in old_cache.values() if v["zh"].startswith("### ")][:2]
         for i in range(0, len(todo), batch_size):
             chunk = todo[i:i + batch_size]
             items = [{"id": key(t), "zh": t} for _, t in chunk]

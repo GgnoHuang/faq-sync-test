@@ -226,12 +226,13 @@ def run():
     base = os.environ.get("BASE", "main")
     git("fetch", "origin")
     rel = os.environ.get("TARGET_PATH", "faqs.md")
-    # 跟 main 一樣：已經上線，不用做事
-    if git("show", f"origin/{base}:{rel}", check=False) == md.strip():
+    retranslate_all = os.environ.get("RETRANSLATE_ALL", "").lower() in ("true", "1", "yes")
+    # 跟 main 一樣：已經上線，不用做事（勾了「全部重翻」就照樣往下跑）
+    if not retranslate_all and git("show", f"origin/{base}:{rel}", check=False) == md.strip():
         notify(f"⏸ FAQ 同步：Lark 跟 {base} 上的版本一樣，不需要同步。", quiet_on_schedule=True)
         return
     # 跟上次推到分支的一樣：Lark 沒有新的修改，只是 PR 還沒合併
-    if git("rev-parse", "--verify", "--quiet", f"origin/{branch}", check=False):
+    if not retranslate_all and git("rev-parse", "--verify", "--quiet", f"origin/{branch}", check=False):
         if git("show", f"origin/{branch}:{rel}", check=False) == md.strip():
             notify(f"⏸ FAQ 同步：Lark 沒有新的修改。上次同步的內容還在分支 {branch}，等 PR 合併。\n開 PR：{compare_link(base, branch)}", quiet_on_schedule=True)
             return
@@ -279,7 +280,8 @@ def run():
     stat = git("diff", "--shortstat", f"origin/{base}", branch, check=False)
     msg = f"✅ FAQ 有更新，已推到分支 {branch}（{stat}）。"
     if translated is not None:
-        msg += f"\n英文、日文：AI 新翻譯了 {translated} 段，其餘沿用原本的翻譯。"
+        msg += (f"\n英文、日文：全部重翻，共 {translated} 段。" if retranslate_all
+                else f"\n英文、日文：AI 新翻譯了 {translated} 段，其餘沿用原本的翻譯。")
     link = compare_link(base, branch)
     if link:
         msg += f"\n點這裡開 PR：{link}\n（PR 已經開著的話不用再開，內容會自動更新）"
