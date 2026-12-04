@@ -257,7 +257,8 @@ def run():
             except ValueError:
                 pass
         try:
-            en_md, ja_md, cache, translated = translate_faq.build(md, cache)
+            en_md, ja_md, cache, translated, flagged = translate_faq.build(md, cache)
+            notes.extend(flagged)
         except RuntimeError as e:
             sys.exit(f"英文、日文翻譯失敗：{e}")
         for rel, text in ((en_rel, en_md), (ja_rel, ja_md)):

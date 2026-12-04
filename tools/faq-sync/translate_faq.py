@@ -14,6 +14,7 @@
   用網站上現有的三語版本建立記錄簿（三個檔案的結構要一一對應）。
 """
 import hashlib
+import unicodedata
 from collections import Counter
 import json
 import os
@@ -122,7 +123,7 @@ def localize(text, lang):
 
 
 # ---------- 呼叫 AI ----------
-def ai_translate(items, examples):
+def ai_translate(items, examples, feedback=""):
     api_key = os.environ.get("OPENAI_API_KEY")
     model = os.environ.get("OPENAI_MODEL")
     if not api_key or not model:
@@ -134,7 +135,11 @@ def ai_translate(items, examples):
         messages.append({"role": "assistant", "content": json.dumps(
             {"items": [{"id": f"ex{i}", "en": e["en"], "ja": e["ja"]} for i, e in enumerate(examples)]},
             ensure_ascii=False)})
-    messages.append({"role": "user", "content": json.dumps({"items": items}, ensure_ascii=False)})
+    text = json.dumps({"items": items}, ensure_ascii=False)
+    if feedback:
+        text = ("Your previous translation of these items broke the Markdown rules:\n" + feedback +
+                "\nTranslate them again and fix these problems.\n\n" + text)
+    messages.append({"role": "user", "content": text})
     body = json.dumps({"model": model, "messages": messages,
                        "response_format": {"type": "json_object"}}).encode()
     req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=body, method="POST",
@@ -149,21 +154,44 @@ def ai_translate(items, examples):
     return {it["id"]: it for it in out.get("items", [])}
 
 
-def same_shape(zh, other):
-    """翻譯後的結構要跟中文一樣：標題層級、程式碼區塊、反引號內容、連結目標。"""
+def problems(zh, other):
+    """翻譯後的結構要跟中文一樣：標題層級、程式碼區塊、反引號內容、連結目標。回傳問題清單（英文，給 AI 看）。"""
+    if not other.strip():
+        return ["translation is empty"]
     head = lambda t: re.match(r"^#+ ", t).group(0) if re.match(r"^#+ ", t) else ""
     code_blocks = lambda t: re.findall(r"```.*?```", t, re.S)
     inline = lambda t: Counter(re.findall(r"`[^`\n]+`", re.sub(r"```.*?```", "", t, flags=re.S)))
     targets = lambda t: sorted(re.findall(r"\]\(([^)]*)\)", t))
-    return (head(zh) == head(other)
-            and code_blocks(zh) == code_blocks(other)
-            and not (inline(zh) - inline(other))      # 中文的反引號內容，翻譯裡一個都不能少、不能改
-            and targets(zh) == targets(other))
+    out = []
+    if head(zh) != head(other):
+        out.append(f"heading level must be '{head(zh).strip() or 'none'}'")
+    if code_blocks(zh) != code_blocks(other):
+        out.append("code blocks must be identical to the Chinese text")
+    for code in (inline(zh) - inline(other)):
+        out.append(f"inline code {code} is missing or was changed; keep it exactly as {code}")
+    if targets(zh) != targets(other):
+        out.append(f"link targets must be exactly {targets(zh)}")
+    return out
+
+
+def same_shape(zh, other):
+    return not problems(zh, other)
+
+
+def repair(zh, other):
+    """AI 常犯的錯：把反引號裡的半形字改成全形（例如 `:23456` → `：23456`）。能對回中文原樣的，直接改回來。"""
+    zh_codes = set(re.findall(r"`[^`\n]+`", zh))
+    for code in set(re.findall(r"`[^`\n]+`", other)):
+        if code not in zh_codes:
+            fixed = unicodedata.normalize("NFKC", code)
+            if fixed in zh_codes:
+                other = other.replace(code, fixed)
+    return other
 
 
 # ---------- 主流程 ----------
-def build(zh_md, cache, translate=None, batch_size=8):
-    """回傳 (en_md, ja_md, 新的記錄簿, 這次交給 AI 翻的塊數)"""
+def build(zh_md, cache, translate=None, batch_size=8, attempts=3):
+    """回傳 (en_md, ja_md, 新的記錄簿, 這次交給 AI 翻的塊數, 要人工注意的清單)"""
     translate = translate or ai_translate
     units = split_units(zh_md, "zh")
     retranslate_all = os.environ.get("RETRANSLATE_ALL", "").lower() in ("true", "1", "yes")
@@ -173,25 +201,44 @@ def build(zh_md, cache, translate=None, batch_size=8):
     todo = [(k, t) for k, t in units if key(t) not in cache]
     seen = set()
     todo = [(k, t) for k, t in todo if not (key(t) in seen or seen.add(key(t)))]
+    flagged = []
 
     if todo:
         examples = [v for v in old_cache.values() if v["zh"].startswith("### ")][:2]
         for i in range(0, len(todo), batch_size):
             chunk = todo[i:i + batch_size]
-            items = [{"id": key(t), "zh": t} for _, t in chunk]
-            for attempt in range(2):
-                got = translate(items, examples)
-                bad = [it["id"] for it in items
-                       if it["id"] not in got
-                       or not same_shape(it["zh"], got[it["id"]].get("en", ""))
-                       or not same_shape(it["zh"], got[it["id"]].get("ja", ""))]
-                if not bad:
+            pending = [{"id": key(t), "zh": t} for _, t in chunk]
+            done, last, feedback = {}, {}, ""
+            for attempt in range(attempts):
+                got = translate(pending, examples, feedback) if feedback else translate(pending, examples)
+                notes = []
+                for it in pending:
+                    g = dict(got.get(it["id"], {}))
+                    for lang in ("en", "ja"):
+                        g[lang] = repair(it["zh"], g.get(lang, ""))
+                    last[it["id"]] = g
+                    errs = [f"en: {e}" for e in problems(it["zh"], g.get("en", ""))] + \
+                           [f"ja: {e}" for e in problems(it["zh"], g.get("ja", ""))]
+                    if errs:
+                        notes.append(f"- item {it['id']}: " + "; ".join(errs))
+                    else:
+                        done[it["id"]] = g
+                pending = [it for it in pending if it["id"] not in done]
+                if not pending:
                     break
-                if attempt == 1:
-                    raise RuntimeError(f"AI 翻譯的格式跟中文對不上（{len(bad)} 塊），請再跑一次或檢查 prompt")
-                items = [it for it in items if it["id"] in bad]
+                feedback = "\n".join(notes)
+            for it in pending:   # 試了好幾次還是不對
+                title = it["zh"].split("\n")[0][:40]
+                if it["id"] in old_cache:
+                    done[it["id"]] = old_cache[it["id"]]
+                    flagged.append(f"「{title}」AI 翻譯格式不對，先沿用原本的翻譯")
+                elif last.get(it["id"], {}).get("en") and last[it["id"]].get("ja"):
+                    done[it["id"]] = last[it["id"]]
+                    flagged.append(f"「{title}」AI 翻譯格式可能有問題，請在 PR 裡檢查")
+                else:
+                    raise RuntimeError(f"「{title}」AI 沒有回傳翻譯")
             for _, t in chunk:
-                g = got[key(t)]
+                g = done[key(t)]
                 cache[key(t)] = {"zh": t, "en": g["en"].strip("\n"), "ja": g["ja"].strip("\n")}
 
     used = {key(t) for _, t in units}
@@ -201,7 +248,7 @@ def build(zh_md, cache, translate=None, batch_size=8):
     for lang in ("en", "ja"):
         parts = [localize(cache[key(t)][lang], lang) for _, t in units]
         out[lang] = FRONT_MATTER + "\n" + "\n\n".join(parts) + "\n\n" + CONTACT[lang] + "\n"
-    return out["en"], out["ja"], cache, len(todo)
+    return out["en"], out["ja"], cache, len(todo), flagged
 
 
 def seed(zh_path, en_path, ja_path, out_path):
