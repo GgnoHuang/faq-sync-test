@@ -5,7 +5,7 @@ name: FAQ sync from Lark
 on:
   workflow_dispatch:          # 在 Actions 分頁按「Run workflow」手動執行
   schedule:                   # 每小時自動跑一次；沒有修改就不動作、也不發通知
-    - cron: "17 * * * *"
+    - cron: "17 * * * *"      # 每小時的第 17 分（避開整點，GitHub 整點常延遲）
 
 permissions:
   contents: write             # 允許推送到 faq-sync 分支
@@ -28,8 +28,13 @@ jobs:
           LARK_APP_SECRET: ${{ secrets.LARK_APP_SECRET }}
           FAQ_DOC_ID: ${{ secrets.FAQ_DOC_ID }}
           LARK_WEBHOOK_URL: ${{ secrets.LARK_WEBHOOK_URL }}   # 選填：沒設就不發 Lark 通知
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}       # 翻譯英文、日文用
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}              # 模型名稱，放在 Variables（不是 Secrets）
           REPO_DIR: ${{ github.workspace }}
-          TARGET_PATH: faqs.md
+          TARGET_PATH: i18n/zh-TW/docusaurus-plugin-content-docs/current/docs/29-faqs.md
+          EN_PATH: docs/docs/29-faqs.md
+          JA_PATH: i18n/ja/docusaurus-plugin-content-docs/current/docs/29-faqs.md
+          CACHE_PATH: tools/faq-sync/translations.json
           BRANCH: faq-sync
           BASE: main
         run: |

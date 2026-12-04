@@ -31,6 +31,7 @@ import urllib.request
 from pathlib import Path
 
 from sync_faq import convert, warnings  # 同資料夾的轉換規則
+import translate_faq                    # 同資料夾的翻譯（英文、日文）
 
 API = "https://open.larksuite.com/open-apis"
 skipped_images = []
@@ -234,20 +235,51 @@ def run():
         if git("show", f"origin/{branch}:{rel}", check=False) == md.strip():
             notify(f"⏸ FAQ 同步：Lark 沒有新的修改。上次同步的內容還在分支 {branch}，等 PR 合併。\n開 PR：{compare_link(base, branch)}", quiet_on_schedule=True)
             return
-    git("checkout", "-B", branch, f"origin/{base}")
+    git("checkout", "-f", "-B", branch, f"origin/{base}")   # 這個 repo 資料夾只給同步程式用
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(md, encoding="utf-8")
+    paths = [str(target)]
 
-    changed = git("status", "--porcelain", "--", str(target), check=False)
+    # 英文、日文：有設定 EN_PATH / JA_PATH 才做
+    repo = Path(os.environ["REPO_DIR"])
+    en_rel, ja_rel = os.environ.get("EN_PATH"), os.environ.get("JA_PATH")
+    translated = None
+    if en_rel and ja_rel:
+        cache_rel = os.environ.get("CACHE_PATH", "tools/faq-sync/translations.json")
+        cache_file = repo / cache_rel
+        cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
+        # 上次推到分支、還沒合併的翻譯也拿來用，不用重翻
+        prev = git("show", f"origin/{branch}:{cache_rel}", check=False)
+        if prev:
+            try:
+                cache = {**json.loads(prev), **cache}
+            except ValueError:
+                pass
+        try:
+            en_md, ja_md, cache, translated = translate_faq.build(md, cache)
+        except RuntimeError as e:
+            sys.exit(f"英文、日文翻譯失敗：{e}")
+        for rel, text in ((en_rel, en_md), (ja_rel, ja_md)):
+            (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+            (repo / rel).write_text(text, encoding="utf-8")
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        paths += [str(repo / en_rel), str(repo / ja_rel), str(cache_file)]
+    else:
+        notes.append("沒有設定 EN_PATH / JA_PATH，只同步中文")
+
+    changed = git("status", "--porcelain", "--", *paths, check=False)
     if not changed:
         notify(f"⏸ FAQ 同步：Lark 跟 {base} 上的版本一樣，不需要同步。", quiet_on_schedule=True)
         return
-    git("add", str(target))
+    git("add", *paths)
     git("commit", "-m", "docs: sync FAQs from Lark")
     # 這個分支只給同步程式用，所以用強制推送蓋掉舊的；PR 還沒合併的話，會自動更新成最新內容
     git("push", "--force", "origin", branch)
     stat = git("diff", "--shortstat", f"origin/{base}", branch, check=False)
     msg = f"✅ FAQ 有更新，已推到分支 {branch}（{stat}）。"
+    if translated is not None:
+        msg += f"\n英文、日文：AI 新翻譯了 {translated} 段，其餘沿用原本的翻譯。"
     link = compare_link(base, branch)
     if link:
         msg += f"\n點這裡開 PR：{link}\n（PR 已經開著的話不用再開，內容會自動更新）"
