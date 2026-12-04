@@ -9,8 +9,6 @@ on:
         description: "全部重翻（英文、日文全部照最新的 glossary.md 重新翻譯）"
         type: boolean
         default: false
-  schedule:                   # 每小時自動跑一次；沒有修改就不動作、也不發通知
-    - cron: "17 * * * *"      # 每小時的第 17 分（避開整點，GitHub 整點常延遲）
 
 permissions:
   contents: write             # 允許推送到 faq-sync 分支
